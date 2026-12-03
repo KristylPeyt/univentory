@@ -1,0 +1,63 @@
+/* UniVentory — Campus Activities */
+.campus-activities-page {
+    --act-primary: #4A7796;
+    --act-dark: #34566F;
+    --act-navy: #263D50;
+    --act-ink: #111111;
+    --act-muted: #64748B;
+    --act-soft: #E8F0F5;
+    --act-border: #DCE5EC;
+    --act-surface: #F9FBFC;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-bottom: 2rem;
+    color: var(--act-ink);
+}
+.campus-activities-page .activities-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    margin-bottom: 1.4rem;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #263D50, #34566F 60%, #4A7796);
+    color: white;
+    box-shadow: 0 12px 28px #263d501c;
+}
+.activities-hero::before, .activities-hero::after {
+    content: ''; position: absolute; z-index: -1; pointer-events: none;
+    width: 18rem; height: 18rem; border: 1px solid #ffffff25; border-radius: 50%; right: -5rem; top: -9rem;
+}
+.activities-hero::after { width: 23rem; height: 23rem; right: -7rem; top: -11rem; }
+.campus-activities-page .activities-eyebrow { display: block; color: var(--act-primary); font-size: .69rem; font-weight: 750; letter-spacing: .12em; margin-bottom: .45rem; }
+.campus-activities-page .activities-hero .activities-eyebrow { color: #DCE5EC; }
+.campus-activities-page .activities-hero h1 { color: white; margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -.035em; }
+.campus-activities-page .activities-hero p { color: #E8F0F5; margin: .65rem 0 0; line-height: 1.6; font-size: .95rem; }
+.activities-hero-icon { flex: none; width: 4rem; height: 4rem; padding: .8rem; border-radius: 16px; background: #ffffff18; border: 1px solid #ffffff30; color: white; }
+.activities-totals { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-bottom: 1.4rem; }
+.activities-total { display: grid; gap: .45rem; background: white; border: 1px solid var(--act-border); border-radius: 16px; padding: 1.15rem 1.3rem; box-shadow: 0 5px 16px #263d5008; }
+.activities-total span { color: var(--act-muted); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.activities-total strong { color: var(--act-navy); font-size: 1.9rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.campus-activities-page .activities-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.campus-activities-page .activities-main { display: grid; gap: 1.4rem; min-width: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.campus-activities-page .activity-group, .campus-activities-page .activities-aside > .panel { min-width: 0; margin: 0; padding: clamp(1rem, 2.5vw, 1.6rem); background: white; border: 1px solid var(--act-border); border-radius: 18px; box-shadow: 0 7px 24px #263d500a; }
+.activity-group-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--act-border); }
+.campus-activities-page .activity-group-heading h2, .campus-activities-page .activities-aside h2 { color: var(--act-navy); font-size: 1.25rem; letter-spacing: -.025em; margin: 0; }
+.activity-count { display: grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 .5rem; border-radius: 9px; background: var(--act-soft); color: var(--act-dark); font-weight: 700; font-size: .85rem; }
+.campus-activities-page .activities-aside { display: grid; gap: 1rem; min-width: 0; }
+.campus-activities-page .event-row, .campus-activities-page .event-card { border: 1px solid var(--act-border); border-radius: 13px; background: var(--act-surface); overflow: hidden; transition: box-shadow .2s, border-color .2s, transform .2s; }
+.campus-activities-page .event-row:hover, .campus-activities-page .event-card:hover { border-color: #A9C0D1; box-shadow: 0 6px 18px #263d5010; transform: translateY(-2px); }
+.campus-activities-page .event-row h3, .campus-activities-page .event-card h3 { color: var(--act-navy); overflow-wrap: anywhere; }
+.campus-activities-page .muted { color: var(--act-muted); }
+.campus-activities-page .announcement { border: 1px solid var(--act-border); border-radius: 12px; background: var(--act-surface); padding: .9rem; overflow-wrap: anywhere; }
+.campus-activities-page .empty-state { background: var(--act-surface); border: 1px dashed #CCDCE7; border-radius: 12px; color: var(--act-muted); }
+.campus-activities-page .button:not(.secondary):not(.danger) { background: linear-gradient(120deg, var(--act-primary), var(--act-dark)); color: white; border-radius: 10px; }
+.campus-activities-page :focus-visible { outline: 2px solid var(--act-primary); outline-offset: 3px; }
+.activities-footer { text-align: center; color: var(--act-muted); font-size: .75rem; margin-top: 1.8rem; }
+@media (max-width: 800px) { .campus-activities-page .activities-layout { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 480px) { .activities-totals { gap: .55rem; } .activities-total { padding: .75rem .6rem; } .activities-total span { font-size: .62rem; } .activities-total strong { font-size: 1.45rem; } .activities-hero-icon { display: none; } .campus-activities-page .activities-hero { border-radius: 16px; } }
+@media (prefers-reduced-motion: reduce) { .campus-activities-page *, .campus-activities-page *::before, .campus-activities-page *::after { transition: none !important; animation: none !important; } }

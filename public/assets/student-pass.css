@@ -1,0 +1,240 @@
+.student-pass-screen { background: #f4f7fa; }
+
+.student-pass-page {
+  --sp-steel: #4a7796;
+  --sp-deep: #34566f;
+  --sp-slate: #263d50;
+  --sp-soft: #e8f0f5;
+  --sp-line: #dce5ec;
+  --sp-muted: #64748b;
+  --sp-powder: #a9c0d1;
+  --sp-gradient: linear-gradient(120deg, var(--sp-slate), var(--sp-deep) 60%, var(--sp-steel));
+  width: min(960px, calc(100% - 2rem));
+  margin: clamp(1rem, 3vw, 2.5rem) auto 3rem;
+  color: #111;
+}
+
+.student-pass-page :is(h1, h2, h3, p, dl, dd) { margin: 0; }
+.student-pass-page svg { flex: none; width: 1.2rem; height: 1.2rem; }
+.student-pass-page .sp-heading,
+.student-pass-page .sp-pass {
+  border: 1px solid var(--sp-line);
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(38 61 80 / 9%);
+  animation: student-pass-enter .35s ease-out both;
+}
+
+.student-pass-page .sp-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.15rem, 4vw, 2rem);
+  margin-bottom: 1.25rem;
+  background: linear-gradient(110deg, #fff 44%, var(--sp-soft));
+}
+.student-pass-page .sp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2.75rem;
+  margin-bottom: .5rem;
+  color: var(--sp-deep);
+  font-weight: 700;
+}
+.student-pass-page .sp-eyebrow {
+  color: var(--sp-deep);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.student-pass-page .sp-heading h1 {
+  margin: .25rem 0 .5rem;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.12;
+}
+.student-pass-page :is(.sp-heading-description, .sp-qr p, .sp-security p) { color: var(--sp-muted); }
+.student-pass-page .sp-heading-icon {
+  display: grid;
+  flex: none;
+  width: clamp(3rem, 9vw, 5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--sp-line);
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--sp-deep);
+}
+.student-pass-page .sp-heading-icon svg { width: 55%; height: 55%; }
+
+.student-pass-page .sp-pass { animation-name: student-pass-fade; }
+.student-pass-page .sp-pass-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  padding: 1.15rem clamp(1rem, 4vw, 2rem);
+  border-radius: 1.2rem 1.2rem 0 0;
+  background: radial-gradient(circle at 90% 120%, transparent 4.5rem, rgb(255 255 255 / 11%) 4.6rem 4.7rem, transparent 4.8rem),
+    var(--sp-gradient);
+  color: #fff;
+}
+.student-pass-page .sp-brand { display: flex; align-items: center; gap: .75rem; }
+.student-pass-page .sp-brand strong { font-size: 1.16rem; }
+.student-pass-page .sp-brand .sp-eyebrow { margin-top: .15rem; color: #e8f0f5; }
+.student-pass-page .sp-logo {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  place-items: center;
+  border-radius: .65rem;
+  background: #fff;
+}
+.student-pass-page .sp-logo img { width: 100%; height: 100%; padding: .2rem; object-fit: contain; }
+.student-pass-page .sp-pass-badge {
+  padding: .35rem .65rem;
+  border: 1px solid var(--sp-powder);
+  border-radius: 2rem;
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.student-pass-page .sp-pass-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2rem);
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.student-pass-page .sp-event h2 {
+  margin: .3rem 0 1rem;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.student-pass-page .sp-details > div {
+  display: grid;
+  grid-template-columns: 7.4rem minmax(0, 1fr);
+  align-items: start;
+  gap: .35rem;
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--sp-line);
+}
+.student-pass-page .sp-details dt,
+.student-pass-page .sp-instructions { display: flex; align-items: flex-start; gap: .45rem; }
+.student-pass-page .sp-details dt { color: var(--sp-deep); font-weight: 700; }
+.student-pass-page .sp-details dd { overflow-wrap: anywhere; }
+.student-pass-page .sp-status {
+  display: inline-block;
+  padding: .2rem .55rem;
+  border-radius: .45rem;
+  background: var(--sp-soft);
+  color: var(--sp-slate);
+  font-size: .78rem;
+  font-weight: 800;
+}
+.student-pass-page .sp-status--unpaid { background: #faf0dc; color: #714700; }
+.student-pass-page .sp-status--verified { background: #e1f3ec; color: #215546; }
+.student-pass-page .sp-status--rejected { background: #fbe8e8; color: #8b3535; }
+.student-pass-page .sp-payment-link { display: table; margin-top: .25rem; }
+.student-pass-page :is(.sp-payment-link, .sp-security a) { color: var(--sp-deep); text-decoration: underline; font-weight: 700; }
+.student-pass-page .sp-instructions { margin-top: .9rem; color: var(--sp-deep); font-size: .9rem; }
+
+.student-pass-page .sp-qr { display: grid; justify-items: center; text-align: center; min-width: 0; }
+.student-pass-page .sp-qr-frame {
+  width: min(100%, 16.5rem);
+  padding: clamp(.4rem, 2vw, .65rem);
+  border: 1px solid var(--sp-line);
+  border-radius: 1rem;
+  background: var(--sp-soft);
+}
+.student-pass-page .sp-qr canvas {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+  background: #fff;
+  image-rendering: pixelated;
+}
+.student-pass-page .sp-qr h3 { margin: .65rem 0 .18rem; font-size: 1rem; }
+.student-pass-page .sp-qr p { font-size: .85rem; }
+
+.student-pass-page :is(.sp-manual, .sp-security) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .65rem;
+  padding: 1rem;
+}
+.student-pass-page .sp-manual {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  margin: 0 clamp(1rem, 4vw, 2rem) 1rem;
+  border: 1px solid var(--sp-line);
+  border-radius: .8rem;
+  background: #f4f7fa;
+}
+.student-pass-page .sp-section-icon {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: .6rem;
+  background: var(--sp-soft);
+  color: var(--sp-deep);
+}
+.student-pass-page .sp-manual code { display: block; margin-top: .3rem; overflow-wrap: anywhere; user-select: all; }
+.student-pass-page .sp-copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  padding: .45rem .8rem;
+  border: 1px solid var(--sp-deep);
+  border-radius: .55rem;
+  background: #fff;
+  color: var(--sp-deep);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease;
+}
+.student-pass-page .sp-copy-button[hidden] { display: none; }
+.student-pass-page .sp-copy-button:is(:hover, .is-copied) { background: var(--sp-deep); color: #fff; }
+.student-pass-page :is(a, button):focus-visible { outline: 2px solid var(--sp-steel); outline-offset: 3px; }
+.student-pass-page .sp-copy-status { display: block; max-width: 12rem; color: var(--sp-deep); font-size: .78rem; }
+.student-pass-page .sp-copy-status:empty { display: none; }
+.student-pass-page .sp-security {
+  padding-inline: clamp(1rem, 4vw, 2rem);
+  border-top: 1px solid var(--sp-line);
+}
+.student-pass-page .sp-security h3 { font-size: .95rem; margin-bottom: .15rem; }
+.student-pass-page .sp-security p { font-size: .86rem; }
+
+@keyframes student-pass-enter {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes student-pass-fade {
+  from { opacity: 0; }
+}
+@media (max-width: 43rem) {
+  .student-pass-page .sp-pass-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 30rem) {
+  .student-pass-page .sp-manual { grid-template-columns: auto minmax(0, 1fr); }
+  .student-pass-page .sp-copy { grid-column: 2; }
+  .student-pass-page .sp-details > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student-pass-page :is(.sp-heading, .sp-pass) { animation: none; }
+  .student-pass-page .sp-copy-button { transition: none; }
+}

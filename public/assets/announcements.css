@@ -1,0 +1,41 @@
+/* UniVentory — scoped announcement composer */
+.faculty-row.announcement-composer {
+  --ac-ink: #111111; --ac-dark: #34566F; --ac-border: #DCE5EC;
+  display: block; min-width: 0; padding: 0; margin: 0 0 24px;
+  background: #fff; border: 1px solid var(--ac-border); border-radius: 16px;
+  box-shadow: 0 5px 20px #263d500c; overflow: hidden;
+}
+.announcement-composer, .announcement-composer * { box-sizing: border-box; }
+.announcement-composer .composer-header { display: flex; align-items: center; gap: 14px; padding: 20px 24px; background: linear-gradient(135deg,#263D50,#34566F 65%,#4A7796); color: #fff; }
+.announcement-composer .composer-icon { display: grid; place-items: center; width: 46px; height: 46px; flex: 0 0 46px; border: 1px solid #ffffff30; border-radius: 12px; background: #ffffff18; }
+.announcement-composer .composer-header h3 { color: #fff; font-size: 19px; line-height: 1.3; margin: 0 0 5px; }
+.announcement-composer .composer-header p { color: #E8F0F5; font-size: 13px; margin: 0; }
+.announcement-composer .composer-body { display: grid; gap: 20px; padding: 24px; min-width: 0; }
+.announcement-composer .composer-body fieldset { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--ac-border); border-radius: 12px; background: #fff; }
+.announcement-composer .composer-body legend { padding: 0 7px; font-size: 15px; font-weight: 700; color: #263D50; }
+.announcement-composer .composer-details { display: grid; gap: 16px; }
+.announcement-composer .composer-hint { color: #64748B; font-size: 13px; line-height: 1.5; margin: 0 0 8px; }
+.announcement-composer .composer-body label { display: grid; gap: 7px; min-width: 0; color: var(--ac-ink); font-size: 14px; font-weight: 600; }
+.announcement-composer .composer-body :is(input:not([type=radio]):not([type=checkbox]):not([type=hidden]),select,textarea) { width: 100%; min-width: 0; min-height: 42px; padding: 10px 12px; border: 1px solid #CCDCE7; border-radius: 9px; background: #F9FBFC; color: #111111; font: inherit; font-weight: 400; }
+.announcement-composer .composer-body textarea { min-height: 132px; resize: vertical; line-height: 1.6; }
+.announcement-composer .composer-body ::placeholder { color: #64748B; opacity: 1; }
+.announcement-composer .composer-body :is(input,select,textarea):focus-visible { outline: 2px solid #4A7796; outline-offset: 2px; }
+.announcement-composer .composer-details small { color: #64748B; font-size: 11px; font-weight: 400; text-align: right; }
+.announcement-composer .composer-audience { min-width: 0; }
+.announcement-composer .composer-audience label { margin-bottom: 8px; }
+.announcement-composer .announcement-preview { margin: 0; padding: 16px; border: 1px solid var(--ac-border); border-left: 3px solid #4A7796; border-radius: 10px; background: #F9FBFC; overflow-wrap: anywhere; color: #111111; }
+.announcement-composer .announcement-preview[hidden] { display: none !important; }
+.announcement-composer .announcement-preview h4 { margin: 0 0 12px; color: #34566F; font-size: 13px; }
+.announcement-composer .announcement-preview p { margin: 8px 0 0; color: #475569; white-space: pre-wrap; }
+.announcement-composer .composer-note { display: flex; align-items: flex-start; gap: 10px; padding: 13px 15px; border-radius: 10px; background: #E8F0F5; color: #263D50; font-size: 13px; }
+.announcement-composer .composer-note svg { flex-shrink: 0; }
+.announcement-composer .composer-note p { margin: 4px 0 0; line-height: 1.5; color: #34566F; }
+.announcement-composer .composer-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin: 0; padding: 16px 24px; border-top: 1px solid var(--ac-border); background: #F9FBFC; }
+.announcement-composer .composer-actions .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; min-height: 42px; padding: 9px 16px; border: 1px solid #CCDCE7; border-radius: 9px; background: #fff; color: #34566F; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .18s,border-color .18s; }
+.announcement-composer .composer-actions .button:hover { background: #E8F0F5; }
+.announcement-composer .composer-actions .button.primary { background: #34566F; border-color: #34566F; color: #fff; }
+.announcement-composer .composer-actions .button.primary:hover { background: #263D50; }
+.announcement-composer .composer-actions .button:focus-visible { outline: 2px solid #4A7796; outline-offset: 3px; }
+.announcement-composer .composer-actions .button:disabled { opacity: .6; cursor: not-allowed; }
+@media(max-width:600px) { .announcement-composer .composer-header,.announcement-composer .composer-body,.announcement-composer .composer-actions { padding: 16px; } .announcement-composer .composer-header h3 { font-size: 17px; } .announcement-composer .composer-actions .button { flex: 1 1 auto; } }
+@media(prefers-reduced-motion:reduce) { .announcement-composer * { transition: none; } }

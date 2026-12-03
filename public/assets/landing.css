@@ -1,0 +1,128 @@
+/* UniVentory | Landing page — steel blue */
+.landing-page{--lp-primary:#4A7796;--lp-dark:#34566F;--lp-navy:#263D50;--lp-ink:#111111;--lp-muted:#64748B;--lp-soft:#E8F0F5;--lp-border:#DCE5EC;--lp-surface:#F9FBFC;width:100%;max-width:72rem;margin-inline:auto;padding:clamp(1rem,3vw,2rem) 1rem 2rem;box-sizing:border-box;display:grid;gap:1.5rem}
+.landing-page *{box-sizing:border-box}
+.landing-guest-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:80px}
+.landing-guest-header .campus-header-actions{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.landing-guest-header .campus-brand img{width:170px;max-width:100%;height:auto}
+.landing-guest-header .button.primary{background:#34566F;color:#fff;border:1px solid transparent;border-radius:10px;padding:.75rem 1rem;font-weight:650}
+.landing-guest-header .button.primary:hover{background:#263D50}
+.landing-page .landing-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;min-height:440px;margin:0;padding:0;overflow:hidden;border-radius:24px;background:linear-gradient(125deg,#263D50,#34566F 65%,#4A7796);box-shadow:0 14px 35px #263d501c;border:0}
+.landing-page .landing-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;gap:1rem;padding:clamp(2rem,4.5vw,3.5rem);color:#fff;background:none;text-align:left}
+.landing-eyebrow{display:inline-flex;align-items:center;gap:.6rem;color:#DCE5EC;font-size:.69rem;font-weight:750;letter-spacing:.14em;line-height:1.5}
+.landing-eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:#A9C0D1;box-shadow:0 0 0 5px #ffffff12}
+.landing-page .landing-copy h1{margin:0;color:#fff;font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.09;font-weight:750;letter-spacing:-.045em;overflow-wrap:anywhere}
+.landing-page .landing-copy h1 span{display:block;color:#BCD3E3}
+.landing-page .landing-lead{margin:0;color:#E8F0F5;font-size:clamp(1rem,2vw,1.3rem);font-weight:650;line-height:1.5}
+.landing-page .landing-description{margin:0;max-width:42ch;color:#E0EAF1;font-size:.95rem;line-height:1.8}
+.landing-page .landing-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;margin:.6rem 0 0}
+.landing-page .landing-actions .button{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-height:48px;padding:.85rem 1.2rem;border-radius:11px;font-size:.88rem;font-weight:700;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s}
+.landing-page .landing-explore{background:#fff;color:#34566F;border:1px solid #fff;box-shadow:0 5px 16px #11111119}
+.landing-page .landing-explore:hover{background:#E8F0F5;transform:translateY(-2px)}
+.landing-page .landing-calendar{background:#ffffff12;color:#fff;border:1px solid #ffffff65}
+.landing-page .landing-calendar:hover{background:#ffffff26}
+.landing-page .landing-sign-in-note{margin:0;color:#DCE5EC;font-size:.75rem;line-height:1.6}
+.landing-page .landing-photo{position:relative;min-width:0;min-height:100%;margin:0;overflow:hidden;background:#4A7796;aspect-ratio:auto}
+.landing-page .landing-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.landing-page .landing-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#34566F44,transparent 45%),linear-gradient(0deg,#263D5077,transparent 60%);pointer-events:none}
+.landing-photo-caption{position:absolute;z-index:1;bottom:1.5rem;left:1.5rem;right:1.5rem;display:flex;align-items:center;gap:.85rem;padding:1rem;background:#fffffff2;border:1px solid #ffffff90;border-radius:14px;box-shadow:0 8px 24px #263d5029;color:#263D50;backdrop-filter:blur(10px)}
+.landing-photo-caption svg,.landing-feature-icon svg{width:24px;height:24px;flex-shrink:0;color:#4A7796}
+.landing-photo-caption strong,.landing-photo-caption span{display:block;line-height:1.5}.landing-photo-caption strong{font-size:.95rem}.landing-photo-caption span{font-size:.78rem;color:#64748B}
+.landing-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.landing-feature{display:flex;align-items:flex-start;gap:1rem;padding:1.35rem;background:#fff;border:1px solid var(--lp-border);border-radius:17px;box-shadow:0 4px 16px #263d5009;transition:transform .2s,border-color .2s}
+.landing-feature:hover{transform:translateY(-2px);border-color:#A9C0D1}
+.landing-feature-icon{display:grid;place-items:center;width:46px;height:46px;flex-shrink:0;border-radius:12px;background:var(--lp-soft)}
+.landing-feature h2{margin:0 0 .35rem;color:var(--lp-navy);font-size:1rem;font-weight:700;line-height:1.4}.landing-feature p{margin:0;color:var(--lp-muted);font-size:.82rem;line-height:1.6}
+.landing-page .landing-programs{min-width:0;margin:0;padding:clamp(1rem,3vw,1.8rem);background:#fff;border:1px solid var(--lp-border);border-radius:20px;box-shadow:0 5px 20px #263d500a}
+.landing-section-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem;padding-bottom:1rem;border-bottom:1px solid var(--lp-border)}
+.landing-section-eyebrow{color:var(--lp-primary);font-size:.68rem;letter-spacing:.12em;font-weight:750}.landing-section-heading h2{margin:.35rem 0;color:var(--lp-navy);font-size:clamp(1.3rem,3vw,1.65rem)}.landing-section-heading p{margin:0;color:var(--lp-muted);font-size:.85rem;line-height:1.6}
+.landing-section-link{color:var(--lp-dark);font-weight:650;font-size:.85rem;text-decoration:none}.landing-section-link:hover{text-decoration:underline}
+.landing-page .landing-programs .event-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}.landing-page .landing-programs .event-card{border:1px solid var(--lp-border);border-radius:15px;overflow:hidden;box-shadow:0 4px 12px #263d500a}
+.landing-footer{text-align:center;color:var(--lp-muted);font-size:.75rem;padding:1rem 0;border-top:1px solid var(--lp-border)}
+.landing-page :focus-visible,.landing-guest-header :focus-visible{outline:3px solid #7296AF;outline-offset:3px}.landing-copy :focus-visible{outline-color:#fff}
+/* =========================================
+   ANIMATED LANDING PHOTO CAPTION
+   ========================================= */
+
+.landing-photo-caption {
+    animation:
+        captionEntrance 0.9s ease-out both,
+        captionFloat 4s ease-in-out 0.9s infinite;
+
+    transition:
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+
+    will-change: translate;
+}
+
+/* Smooth entrance */
+
+@keyframes captionEntrance {
+    from {
+        opacity: 0;
+        translate: 0 25px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Continuous floating movement */
+
+@keyframes captionFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -10px;
+    }
+}
+
+/* Animated calendar icon */
+
+.landing-photo-caption svg {
+    animation: captionIcon 4s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes captionIcon {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-6deg);
+    }
+
+    75% {
+        transform: rotate(6deg);
+    }
+}
+
+/* Hover effect */
+
+.landing-photo-caption:hover {
+    animation-play-state: paused;
+
+    box-shadow: 0 15px 35px rgba(38, 61, 80, 0.22);
+}
+
+.landing-photo-caption:hover svg {
+    animation-play-state: paused;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-photo-caption,
+    .landing-photo-caption svg {
+        animation: none;
+        transition: none;
+    }
+}
+@media(max-width:850px){.landing-page .landing-hero{grid-template-columns:1fr;min-height:0}.landing-page .landing-photo{min-height:300px}.landing-features{grid-template-columns:1fr}.landing-page .landing-copy{padding:2rem}.landing-page .landing-copy h1{font-size:clamp(2.2rem,7vw,3.5rem)}}
+@media(max-width:480px){.landing-page{padding-inline:.75rem;gap:1rem}.landing-page .landing-hero{border-radius:17px}.landing-page .landing-copy{padding:1.5rem}.landing-page .landing-photo{min-height:240px}.landing-photo-caption{left:.75rem;right:.75rem;bottom:.75rem;padding:.8rem}.landing-guest-header .campus-brand img{width:115px}.landing-guest-header .campus-header-actions{gap:.4rem}.landing-guest-header .button.primary{padding:.6rem;font-size:.75rem}.landing-guest-header .campus-shortcut{font-size:.8rem}.landing-page .landing-actions{width:100%}.landing-page .landing-actions .button{flex:1}.landing-feature{padding:1rem}}
+@media(prefers-reduced-motion:reduce){.landing-page *{transition:none!important;animation:none!important}}

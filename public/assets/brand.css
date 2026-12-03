@@ -1,0 +1,27 @@
+:root {
+    --brand-primary: #4a7796;
+    --brand-primary-rgb: 74 119 150;
+    --brand-dark: #34566f;
+    --brand-navy: #263d50;
+    --brand-ink: #111;
+    --brand-muted: #64748b;
+    --brand-focus: #7296af;
+    --brand-accent: #a9c0d1;
+    --brand-soft: #e8f0f5;
+    --brand-tint: #d9eaf4;
+    --brand-border: #c1d8e7;
+    --brand-page: #f4f7fa;
+    --brand-surface: #f9fbfc;
+    --brand-panel-border: #dce5ec;
+    --brand-gradient: linear-gradient(125deg, var(--brand-navy), var(--brand-dark) 60%, var(--brand-primary));
+    --brand-panel-radius: 1.15rem;
+    --brand-control-radius: .7rem;
+    --brand-control-height: 42px;
+    --brand-space-2: .5rem;
+    --brand-space-3: .75rem;
+    --brand-space-4: 1rem;
+    --brand-space-5: 1.25rem;
+    --brand-space-6: 1.5rem;
+    --brand-panel-shadow: 0 2px 5px rgb(27 40 53 / 4%), 0 10px 30px rgb(41 76 103 / 7%);
+    --brand-raised-shadow: 0 4px 10px rgb(27 40 53 / 5%), 0 16px 35px rgb(41 76 103 / 12%);
+}

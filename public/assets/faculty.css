@@ -1,0 +1,1537 @@
+/* =========================================================
+   UNIVENTORY - FACULTY 
+========================================================= */
+
+:root {
+    --faculty-navy: var(--brand-ink, #111111);
+    --faculty-navy-light: var(--brand-navy, #263D50);
+    --faculty-teal: var(--brand-primary, #4A7796);
+    --faculty-teal-hover: var(--brand-dark, #34566F);
+    --faculty-teal-soft: var(--brand-soft, #E8F0F5);
+
+    --faculty-white: #FFFFFF;
+    --faculty-background: #F4F7FA;
+    --faculty-surface: #F9FBFC;
+
+    --faculty-text: #344554;
+    --faculty-muted: #566879;
+    --faculty-border: #DCE5EC;
+
+    --faculty-radius: var(--brand-panel-radius, 18px);
+    --faculty-radius-small: var(--brand-control-radius, 10px);
+
+    --faculty-shadow: var(--brand-panel-shadow, 0 8px 26px rgba(38, 61, 80, .07));
+
+    --faculty-transition: .22s ease;
+}
+
+
+/* =========================================================
+   01. FACULTY PAGE HEADING
+========================================================= */
+
+.faculty-page-heading {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 1rem 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.6rem);
+    margin-bottom: 1.5rem;
+
+    background: linear-gradient(
+        120deg,
+        var(--brand-ink, #111111) 0%,
+        var(--brand-navy, #263D50) 65%,
+        var(--brand-dark, #34566F) 100%
+    );
+
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: var(--faculty-radius);
+
+    box-shadow: 0 10px 28px rgba(20, 43, 69, .13);
+}
+
+.faculty-page-heading::before,
+.faculty-page-heading::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+}
+
+.faculty-page-heading::before {
+    width: 280px;
+    height: 280px;
+    top: -150px;
+    right: -50px;
+
+    background: rgb(var(--brand-primary-rgb, 74 119 150) / .10);
+}
+
+.faculty-page-heading::after {
+    width: 200px;
+    height: 200px;
+    right: 140px;
+    bottom: -155px;
+
+    border: 35px solid rgba(255, 255, 255, .035);
+}
+
+.faculty-title {
+    margin: 0 0 .65rem;
+
+    color: #FFFFFF;
+    font-size: clamp(1.8rem, 3.4vw, 2.65rem);
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: 1.2;
+}
+
+.faculty-page-heading p {
+    max-width: 48rem;
+    color: #D5E3EE;
+    font-size: .95rem;
+    line-height: 1.75;
+}
+
+.faculty-page-heading .eyebrow {
+    display: block;
+    margin-bottom: .65rem;
+
+    color: var(--brand-accent, #083353);
+    font-size: .75rem;
+    font-weight: 750;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   02. FACULTY GUIDE BUTTON
+========================================================= */
+
+.faculty-page-heading .faculty-guide-button {
+    align-self: center;
+
+    min-height: 44px;
+    padding: .75rem 1.15rem;
+
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, .10);
+
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: var(--faculty-radius-small);
+
+    font-size: .88rem;
+    font-weight: 650;
+
+    transition:
+        background var(--faculty-transition),
+        transform var(--faculty-transition);
+}
+
+.faculty-page-heading .faculty-guide-button:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, .20);
+    border-color: rgba(255, 255, 255, .45);
+
+    transform: translateY(-2px);
+}
+
+.faculty-guide-button {
+    align-self: center;
+    border-radius: var(--faculty-radius-small);
+}
+
+
+/* =========================================================
+   03. FACULTY NOTES
+========================================================= */
+
+.faculty-note,
+.faculty-preview-note {
+    padding: .95rem 1.15rem;
+
+    color: var(--brand-dark, #34566F);
+    background: var(--faculty-teal-soft);
+
+    border: 1px solid var(--brand-border, #CCDCE7);
+    border-left: 4px solid var(--faculty-teal);
+    border-radius: var(--faculty-radius-small);
+
+    font-size: .88rem;
+    line-height: 1.7;
+}
+
+.faculty-note {
+    margin-bottom: 1.25rem;
+}
+
+.faculty-preview-note {
+    margin-top: 1.25rem;
+}
+
+
+/* =========================================================
+   04. MANAGEMENT LAYOUT
+========================================================= */
+
+.faculty-management-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(15rem, 19rem);
+
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.faculty-panel,
+.faculty-summary {
+    min-width: 0;
+
+    background: var(--faculty-white);
+    border: 1px solid var(--faculty-border);
+    border-radius: var(--faculty-radius);
+
+    box-shadow: var(--faculty-shadow);
+}
+
+.faculty-panel {
+    padding: clamp(1.2rem, 3vw, 1.8rem);
+}
+
+.faculty-summary {
+    align-self: start;
+    padding: 1.4rem;
+}
+
+
+/* =========================================================
+   05. FACULTY NAVIGATION TABS
+========================================================= */
+
+.faculty-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: .45rem;
+    padding: .6rem;
+    margin: 0 0 1.5rem;
+
+    background: var(--brand-page, #F4F7FA);
+
+    border: 1px solid var(--brand-panel-border, #DCE5EC);
+    border-radius: var(--faculty-radius);
+
+    box-shadow: var(--faculty-shadow);
+}
+
+.faculty-tabs .button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 43px;
+    padding: .7rem 1.05rem;
+
+    color: var(--faculty-muted);
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    box-shadow: none;
+
+    font-size: .87rem;
+    font-weight: 650;
+    white-space: nowrap;
+
+    transition:
+        background var(--faculty-transition),
+        color var(--faculty-transition),
+        border-color var(--faculty-transition);
+}
+
+.faculty-tabs .button:hover {
+    color: var(--faculty-navy);
+    background: var(--faculty-background);
+
+    box-shadow: none;
+    transform: none;
+    text-decoration: none;
+}
+
+.faculty-tabs .button[aria-current],
+.faculty-tabs .primary[aria-current] {
+    color: var(--faculty-teal-hover);
+    background: var(--faculty-white);
+
+    border-color: var(--brand-border, #CCDCE7);
+
+    font-weight: 750;
+    box-shadow: 0 2px 6px rgb(41 76 103 / 10%);
+}
+
+.faculty-tabs .button[aria-current]:hover {
+    color: var(--faculty-teal-hover);
+    background: var(--brand-tint, #DCE5EC);
+}
+
+
+/* =========================================================
+   06. FACULTY TOOLBAR
+========================================================= */
+
+.faculty-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: .85rem;
+    margin-bottom: 1rem;
+}
+
+.faculty-panel > .faculty-toolbar {
+    padding-bottom: 1.2rem;
+    margin-bottom: 1.25rem;
+
+    border-bottom: 1px solid var(--faculty-border);
+}
+
+.faculty-toolbar h2,
+.faculty-summary h2 {
+    margin: 0;
+
+    color: var(--faculty-navy);
+    font-size: 1.25rem;
+    font-weight: 750;
+    letter-spacing: -.035em;
+}
+
+.faculty-toolbar h2 + p {
+    margin-top: .45rem;
+
+    color: var(--faculty-muted);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.faculty-toolbar > .button {
+    min-height: 43px;
+    padding: .7rem 1.15rem;
+    border-radius: var(--faculty-radius-small);
+}
+
+
+/* =========================================================
+   07. FACULTY RECORDS AND ROWS
+========================================================= */
+
+.faculty-row {
+    display: grid;
+    gap: .75rem;
+
+    margin-top: 1rem;
+    padding: 1.15rem;
+
+    background: var(--faculty-white);
+    border: 1px solid var(--faculty-border);
+    border-radius: 12px;
+
+    overflow-wrap: anywhere;
+
+    transition:
+        background var(--faculty-transition),
+        border-color var(--faculty-transition),
+        box-shadow var(--faculty-transition);
+}
+
+.faculty-row:hover {
+    background: #FCFDFE;
+    border-color: var(--brand-border, #CCDCE7);
+
+    box-shadow: 0 4px 15px rgba(20, 43, 69, .045);
+}
+
+.faculty-row h2,
+.faculty-row h3 {
+    margin: 0;
+
+    color: var(--faculty-navy);
+    font-weight: 750;
+}
+
+.faculty-row p {
+    color: var(--faculty-text);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+.faculty-row dt {
+    margin-bottom: .25rem;
+
+    color: var(--faculty-navy);
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.faculty-row dd {
+    margin: 0 0 .5rem;
+
+    color: var(--faculty-muted);
+    font-size: .9rem;
+}
+
+.faculty-row > .button,
+.faculty-fields > .button {
+    justify-self: start;
+}
+
+
+/* =========================================================
+   08. FACULTY STATUS BADGES
+========================================================= */
+
+.faculty-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+
+    width: fit-content;
+    padding: .4rem .85rem;
+
+    color: var(--faculty-navy);
+    background: #E8F0F5;
+
+    border: 1px solid #CCDCE7;
+    border-radius: 30px;
+
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+
+/* =========================================================
+   09. FACULTY SUMMARY CARD
+========================================================= */
+
+.faculty-summary h2 {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--faculty-border);
+}
+
+.faculty-summary dl {
+    margin: .6rem 0 0;
+}
+
+.faculty-summary dl > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: .8rem;
+    padding: .95rem 0;
+}
+
+.faculty-summary dl > div + div {
+    border-top: 1px solid var(--faculty-border);
+}
+
+.faculty-summary dt {
+    color: var(--faculty-muted);
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+.faculty-summary dd {
+    display: grid;
+    place-items: center;
+
+    min-width: 2.5rem;
+    min-height: 2.3rem;
+
+    margin: 0;
+    padding: .35rem .65rem;
+
+    color: var(--faculty-teal-hover);
+    background: var(--faculty-teal-soft);
+
+    border-radius: 9px;
+
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   10. FACULTY EMPTY STATES
+========================================================= */
+
+.faculty-panel > .empty-state,
+.faculty-panel > .button + .empty-state {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+
+    gap: .75rem;
+    min-height: 15rem;
+    margin-top: 1rem;
+    padding: 2rem 1.25rem;
+
+    background: linear-gradient(
+        145deg,
+        #F9FBFC,
+        var(--brand-soft, #E8F0F5)
+    );
+
+    border: 1px dashed var(--brand-border, #CCDCE7);
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+.faculty-panel > .faculty-toolbar + .empty-state {
+    margin-top: 0;
+}
+
+.faculty-panel .empty-state strong {
+    color: var(--faculty-navy);
+    font-size: 1.15rem;
+    font-weight: 750;
+}
+
+.faculty-panel .empty-state p {
+    max-width: 28rem;
+
+    color: var(--faculty-muted);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+.faculty-panel .empty-icon {
+    display: grid;
+    place-items: center;
+
+    width: 3.8rem;
+    height: 3.8rem;
+
+    color: var(--faculty-teal);
+    background: var(--faculty-teal-soft);
+
+    border-radius: 16px;
+    font-size: 1.65rem;
+}
+
+
+/* =========================================================
+   11. FACULTY MODAL DIALOG
+========================================================= */
+
+.faculty-dialog {
+    width: min(36rem, calc(100% - 2rem));
+    max-height: 88vh;
+
+    margin: auto;
+    padding: clamp(1.3rem, 3vw, 2rem);
+
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    color: var(--faculty-text);
+    background: var(--faculty-white);
+
+    border: 1px solid var(--faculty-border);
+    border-radius: 20px;
+
+    box-shadow: 0 25px 80px rgba(15, 23, 42, .25);
+}
+
+.faculty-dialog[open] {
+    animation: faculty-dialog-enter .25s ease both;
+}
+
+.faculty-profile-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .75rem;
+    margin: 1rem 0 0;
+}
+
+.faculty-profile-details > div {
+    padding: .9rem 1rem;
+    border: 1px solid var(--brand-panel-border, #DCE5EC);
+    border-radius: var(--brand-control-radius, 10px);
+    background: var(--brand-page, #F4F7FA);
+}
+
+.faculty-profile-details dt { color: var(--faculty-muted); font-size: .8rem; }
+.faculty-profile-details dd { margin: .2rem 0 0; color: var(--brand-ink, #111111); font-weight: 700; overflow-wrap: anywhere; }
+.faculty-profile-actions {
+    justify-content: flex-end;
+    padding-top: 1rem;
+    border-top: 1px solid var(--brand-panel-border, #DCE5EC);
+}
+
+.faculty-account-dialog {
+    border: 1px solid var(--brand-border, #CCDCE7);
+    background: linear-gradient(155deg, var(--brand-soft, #E8F0F5), #fff 50%);
+}
+
+.faculty-fields .faculty-account-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem 1.25rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.faculty-account-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .65rem;
+    padding-top: .9rem;
+    border-top: 1px solid var(--brand-panel-border, #DCE5EC);
+}
+
+@media (max-width: 42rem) {
+    .faculty-fields .faculty-account-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+.faculty-dialog::backdrop {
+    background: rgba(15, 23, 42, .55);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.faculty-dialog h2 {
+    margin: 0 0 .85rem;
+
+    color: var(--faculty-navy);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -.035em;
+}
+
+.faculty-dialog p {
+    color: var(--faculty-muted);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+@keyframes faculty-dialog-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   12. FACULTY FORM FIELDS
+========================================================= */
+
+.faculty-fields {
+    display: grid;
+    gap: 1.15rem;
+
+    margin: 1.2rem 0;
+}
+
+.faculty-fields label,
+.faculty-picker label {
+    display: grid;
+    gap: .5rem;
+
+    color: var(--faculty-navy);
+    font-size: .88rem;
+    font-weight: 650;
+}
+
+.faculty-fields input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.faculty-fields select,
+.faculty-fields textarea,
+.faculty-picker select {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+
+    padding: .75rem .9rem;
+
+    color: var(--faculty-text);
+    background: #FFFFFF;
+
+    border: 1px solid #CCDCE7;
+    border-radius: var(--faculty-radius-small);
+
+    font: inherit;
+    font-size: .9rem;
+
+    outline: none;
+
+    transition:
+        background var(--faculty-transition),
+        border-color var(--faculty-transition),
+        box-shadow var(--faculty-transition);
+}
+
+.faculty-fields textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.65;
+}
+
+.faculty-fields input::placeholder,
+.faculty-fields textarea::placeholder {
+    color: #758797;
+    font-weight: 400;
+}
+
+.faculty-fields input:focus,
+.faculty-fields select:focus,
+.faculty-fields textarea:focus,
+.faculty-picker select:focus {
+    border-color: var(--faculty-teal);
+
+    box-shadow: 0 0 0 4px rgb(var(--brand-primary-rgb, 74 119 150) / .09);
+    outline: none;
+}
+
+.faculty-fields input:disabled,
+.faculty-fields select:disabled,
+.faculty-fields textarea:disabled {
+    background: var(--faculty-background);
+    cursor: not-allowed;
+    opacity: .7;
+}
+
+.faculty-fields input[type="file"] {
+    padding: .65rem;
+
+    background: var(--faculty-surface);
+    border-style: dashed;
+
+    cursor: pointer;
+}
+
+.faculty-fields input[type="file"]::file-selector-button {
+    margin-right: .75rem;
+    padding: .6rem .85rem;
+
+    color: var(--faculty-teal-hover);
+    background: var(--faculty-teal-soft);
+
+    border: 0;
+    border-radius: 7px;
+
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.faculty-fields input[type="file"]::file-selector-button:hover {
+    background: var(--brand-tint, #DCE5EC);
+}
+
+
+/* =========================================================
+   13. FIELDSETS AND CHOICE GROUPS
+========================================================= */
+
+.faculty-fields fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 1rem;
+
+    background: var(--faculty-surface);
+
+    border: 1px solid var(--faculty-border);
+    border-radius: 12px;
+}
+
+.faculty-fields fieldset legend {
+    padding: 0 .4rem;
+
+    color: var(--faculty-navy);
+    font-size: .88rem;
+    font-weight: 750;
+}
+
+.faculty-fields fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.faculty-fields fieldset input[type="checkbox"],
+.faculty-fields fieldset input[type="radio"] {
+    flex-shrink: 0;
+
+    width: 17px;
+    height: 17px;
+    margin: 0;
+
+    accent-color: var(--faculty-teal);
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   14. FACULTY EVENT TYPE CHOICE
+========================================================= */
+
+.faculty-fields .faculty-type-choice {
+    margin: 0;
+    padding: 1rem 1.15rem;
+}
+
+.faculty-type-choice legend {
+    padding: 0 .4rem;
+
+    color: var(--faculty-navy);
+    font-weight: 750;
+}
+
+.faculty-type-choice .actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: .8rem 1.5rem;
+}
+
+.faculty-type-choice input {
+    accent-color: var(--faculty-teal);
+}
+
+
+/* =========================================================
+   15. REQUEST AND PAYMENT DETAILS
+========================================================= */
+
+.faculty-fields .faculty-request-details,
+.faculty-fields .faculty-poster-upload,
+.faculty-fields .faculty-payment-details {
+    display: grid;
+    gap: 1rem;
+
+    min-width: 0;
+    margin: 0;
+    padding: 1.15rem;
+
+    background: #F9FBFC;
+
+    border: 1px solid var(--faculty-border);
+    border-radius: 12px;
+}
+
+.faculty-request-details legend,
+.faculty-poster-upload legend,
+.faculty-payment-choice legend,
+.faculty-payment-details legend {
+    padding: 0 .4rem;
+
+    color: var(--faculty-navy);
+    font-size: .88rem;
+    font-weight: 750;
+}
+
+.faculty-fields .faculty-request-details label,
+.faculty-fields .faculty-payment-details label {
+    display: grid;
+    gap: .5rem;
+}
+
+.faculty-fields .faculty-payment-choice {
+    margin: 0;
+    padding: 1rem 1.15rem;
+}
+
+.faculty-payment-choice label {
+    display: inline-flex;
+    align-items: center;
+
+    gap: .5rem;
+    margin-right: 1rem;
+}
+
+.faculty-payment-choice input {
+    accent-color: var(--faculty-teal);
+}
+
+
+/* =========================================================
+   16. FACULTY PICKER AND FILTERS
+========================================================= */
+
+.faculty-picker {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+
+    gap: .85rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+
+    background: var(--faculty-surface);
+
+    border: 1px solid var(--faculty-border);
+    border-radius: 12px;
+}
+
+.faculty-scan-fields {
+    display: grid;
+    gap: .75rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.faculty-scan-preview {
+    width: min(100%, 26rem);
+    max-height: 20rem;
+    border-radius: var(--faculty-radius-small);
+    background: var(--faculty-navy);
+    object-fit: contain;
+}
+
+.faculty-scan-fields [hidden] {
+    display: none;
+}
+
+.faculty-scan-fields > .button {
+    justify-self: start;
+}
+
+.faculty-management-grid.analytics-management {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.analytics-dashboard,
+[data-analytics-results] {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.analytics-sync {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+}
+
+.analytics-sync [hidden],
+.analytics-sync p:empty {
+    display: none;
+}
+
+.analytics-sync p {
+    width: 100%;
+}
+
+.analytics-event-heading {
+    margin: 0;
+}
+
+.analytics-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(12rem, calc(25% - .4875rem))), 1fr));
+    grid-auto-rows: 1fr;
+    gap: .65rem;
+    margin: 0;
+}
+.analytics-metrics > div {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-content: center;
+    column-gap: .7rem;
+    min-width: 0;
+    min-height: 82px;
+    padding: 14px;
+    border: 1px solid var(--brand-panel-border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgb(38 61 80 / 6%);
+}
+.analytics-metrics > div::before {
+    content: '';
+    grid-row: 1 / span 4;
+    align-self: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2334566f' stroke-width='1.5' d='M2 2v12h12M5 11V8m3 3V5m3 6V3'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+.analytics-metrics > div > * { grid-column: 2; }
+.analytics-metrics dt { color: var(--brand-muted); font-size: .8rem; font-weight: 700; }
+.analytics-metrics dd {
+    margin: 0;
+    color: var(--brand-navy);
+    font-size: 1.55rem;
+    line-height: 1.15;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.analytics-metrics small, .analytics-table small { color: var(--brand-muted); }
+.analytics-metrics progress { width: 100%; height: .35rem; accent-color: var(--brand-primary); }
+.analytics-rate { display: flex; align-items: center; gap: .45rem; white-space: nowrap; }
+.analytics-rate progress { width: clamp(3rem, 9vw, 6rem); height: .5rem; accent-color: var(--brand-primary); }
+
+.analytics-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--faculty-border);
+    border-radius: var(--faculty-radius-small);
+}
+
+.analytics-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+}
+
+.analytics-table caption {
+    padding: .8rem 1rem;
+    color: var(--faculty-navy);
+    font-weight: 750;
+    text-align: start;
+}
+
+.analytics-table th,
+.analytics-table td {
+    padding: .65rem 1rem;
+    border-top: 1px solid var(--faculty-border);
+    text-align: start;
+}
+
+.analytics-table thead {
+    background: var(--faculty-surface);
+    font-size: .82rem;
+}
+
+.analytics-table a {
+    color: var(--brand-dark, #34566F);
+    text-decoration: underline;
+}
+
+.analytics-table small {
+    display: block;
+}
+
+.faculty-picker label {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.faculty-picker select {
+    background: #FFFFFF;
+}
+
+.faculty-picker .button {
+    min-height: 46px;
+}
+
+
+/* =========================================================
+   17. FACULTY PHOTOS
+========================================================= */
+
+.faculty-photo {
+    display: block;
+
+    width: auto;
+    max-width: 100%;
+    max-height: 20rem;
+
+    object-fit: contain;
+
+    background: var(--faculty-background);
+
+    border: 1px solid var(--faculty-border);
+    border-radius: 13px;
+
+    box-shadow: var(--faculty-shadow);
+}
+
+
+/* =========================================================
+   18. SCANNER INTERFACE
+========================================================= */
+
+[data-scanner] {
+    display: grid;
+    gap: .9rem;
+
+    padding: 1rem;
+
+    background: var(--faculty-surface);
+
+    border: 1px solid var(--faculty-border);
+    border-radius: 14px;
+}
+
+[data-scanner] video {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    max-height: 20rem;
+
+    object-fit: contain;
+
+    background: var(--faculty-navy);
+    border-radius: 11px;
+}
+
+
+/* =========================================================
+   19. FACULTY FORM BUTTONS
+========================================================= */
+
+.faculty-fields > .button,
+.faculty-fields > .button.primary {
+    min-height: 44px;
+    padding: .75rem 1.35rem;
+
+    color: #FFFFFF;
+    background: var(--faculty-teal);
+
+    border: 1px solid var(--faculty-teal);
+    border-radius: var(--faculty-radius-small);
+
+    font-size: .9rem;
+    font-weight: 700;
+
+    box-shadow: 0 4px 10px rgb(var(--brand-primary-rgb, 74 119 150) / .12);
+
+    transition:
+        background var(--faculty-transition),
+        box-shadow var(--faculty-transition),
+        transform var(--faculty-transition);
+}
+
+.faculty-fields > .button:hover:not(:disabled) {
+    color: #FFFFFF;
+    background: var(--faculty-teal-hover);
+    border-color: var(--faculty-teal-hover);
+
+    transform: translateY(-1px);
+}
+
+.faculty-fields > .button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   20. FACULTY SUCCESS AND ERROR MESSAGES
+========================================================= */
+
+.faculty-panel > [role="status"],
+.faculty-dialog > [role="status"] {
+    padding: .9rem 1.1rem;
+    margin-bottom: 1rem;
+
+    color: #166534;
+    background: #ECFDF3;
+
+    border: 1px solid #BBF7D0;
+    border-left: 4px solid #16A34A;
+    border-radius: 10px;
+
+    font-size: .9rem;
+}
+
+.faculty-panel > [role="alert"],
+.faculty-dialog > [role="alert"] {
+    padding: .9rem 1.1rem;
+    margin-bottom: 1rem;
+
+    color: #B91C1C;
+    background: #FEF2F2;
+
+    border: 1px solid #FECACA;
+    border-left: 4px solid #DC2626;
+    border-radius: 10px;
+
+    font-size: .9rem;
+}
+
+
+/* =========================================================
+   21. ACCESSIBILITY
+========================================================= */
+
+.faculty-tabs .button:focus-visible,
+.faculty-guide-button:focus-visible,
+.faculty-fields button:focus-visible,
+.faculty-fields input:focus-visible,
+.faculty-fields select:focus-visible,
+.faculty-fields textarea:focus-visible {
+    outline: 3px solid rgb(var(--brand-primary-rgb, 74 119 150) / .35);
+    outline-offset: 3px;
+}
+
+.faculty-fields [hidden],
+.faculty-panel [hidden],
+.faculty-dialog [hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   22. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .faculty-management-grid {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(13rem, 16rem);
+
+        gap: 1rem;
+    }
+
+    .faculty-page-heading {
+        padding: 1.75rem;
+    }
+
+    .faculty-panel,
+    .faculty-summary {
+        padding: 1.2rem;
+    }
+
+    .faculty-tabs {
+        gap: .3rem;
+    }
+
+    .faculty-tabs .button {
+        padding: .65rem .85rem;
+        font-size: .83rem;
+    }
+}
+
+
+/* =========================================================
+   23. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 760px) {
+
+    .faculty-management-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .faculty-page-heading {
+        padding: 1.5rem;
+        border-radius: 15px;
+    }
+
+    .faculty-title {
+        font-size: 1.85rem;
+    }
+
+    .faculty-tabs {
+        padding: .5rem;
+        gap: .4rem;
+    }
+
+    .faculty-tabs .button {
+        flex: 1 1 auto;
+
+        min-height: 40px;
+        padding: .6rem .8rem;
+    }
+
+    .faculty-summary {
+        width: 100%;
+    }
+
+    .faculty-panel > .empty-state {
+        min-height: 12rem;
+    }
+
+    .faculty-toolbar {
+        gap: .85rem;
+    }
+
+    .faculty-picker {
+        align-items: stretch;
+    }
+}
+
+
+/* =========================================================
+   24. SMALL MOBILE SCREENS
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .faculty-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding: 1.3rem;
+        margin-bottom: 1rem;
+    }
+
+    .faculty-title {
+        font-size: 1.65rem;
+    }
+
+    .faculty-page-heading p {
+        font-size: .85rem;
+    }
+
+    .faculty-page-heading .faculty-guide-button {
+        align-self: flex-start;
+    }
+
+    .faculty-panel,
+    .faculty-summary {
+        padding: 1rem;
+        border-radius: 14px;
+    }
+
+    .faculty-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .faculty-tabs .button {
+        min-width: 0;
+        font-size: .8rem;
+        white-space: normal;
+    }
+
+    .faculty-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .faculty-toolbar > .button {
+        width: 100%;
+    }
+
+    .faculty-row {
+        padding: .9rem;
+    }
+
+    .faculty-dialog {
+        width: calc(100% - 1.25rem);
+        padding: 1.15rem;
+        border-radius: 15px;
+    }
+
+    .faculty-fields {
+        gap: 1rem;
+    }
+
+    .faculty-fields > .button {
+        width: 100%;
+    }
+
+    .faculty-picker {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .faculty-picker .button {
+        width: 100%;
+    }
+
+    .faculty-payment-choice label {
+        margin-bottom: .5rem;
+    }
+}
+
+
+/* =========================================================
+   25. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .faculty-dialog,
+    .faculty-tabs .button,
+    .faculty-guide-button,
+    .faculty-row,
+    .faculty-fields input,
+    .faculty-fields select,
+    .faculty-fields textarea,
+    .faculty-fields .button {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   26. STEEL BLUE — FACULTY VISUAL REFINEMENTS
+   Existing selectors and responsive behavior are retained.
+========================================================= */
+.faculty-page-heading {
+    background: linear-gradient(115deg, #263D50 0%, #34566F 65%, #4A7796 100%);
+    border-radius: 20px;
+    box-shadow: 0 14px 32px rgba(38,61,80,.15);
+}
+.faculty-page-heading::before {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 0 0 30px rgba(255,255,255,.035), 0 0 0 60px rgba(255,255,255,.025);
+}
+.faculty-page-heading .eyebrow { color: #183b56; }
+.faculty-page-heading p { color: #F0F5F8; }
+.faculty-page-heading .faculty-guide-button { backdrop-filter: blur(8px); }
+.faculty-panel, .faculty-summary {
+    border-radius: 18px;
+    box-shadow: 0 3px 8px rgba(38,61,80,.035), 0 12px 30px rgba(38,61,80,.055);
+}
+.faculty-tabs {
+    background: #FFFFFF;
+    border-color: #DCE5EC;
+    box-shadow: 0 4px 16px rgba(38,61,80,.055);
+}
+.faculty-tabs .button:hover { background: #E8F0F5; color: #34566F; }
+.faculty-tabs .button[aria-current]:not([aria-current="false"]),
+.faculty-tabs .primary[aria-current]:not([aria-current="false"]) {
+    background: linear-gradient(135deg,#4A7796,#34566F);
+    color: #FFFFFF;
+    border-color: #34566F;
+    box-shadow: 0 3px 9px rgba(52,86,111,.18);
+}
+.faculty-tabs .button[aria-current]:not([aria-current="false"]):hover {
+    background: #263D50;
+    color: #FFFFFF;
+}
+.faculty-row { border-radius: 14px; box-shadow: 0 2px 5px rgba(38,61,80,.025); }
+.faculty-row:hover { background: #F9FBFC; border-color: #A9C0D1; box-shadow: 0 5px 18px rgba(38,61,80,.07); }
+.faculty-status { background: #E8F0F5; color: #34566F; border-color: #CCDCE7; }
+.faculty-summary dd { background: #E8F0F5; color: #34566F; border: 1px solid #DCE5EC; }
+.faculty-summary h2, .faculty-toolbar h2 { letter-spacing: -.025em; }
+.faculty-panel > .empty-state, .faculty-panel > .button + .empty-state {
+    background: linear-gradient(145deg,#FFFFFF,#E8F0F5);
+    border-color: #A9C0D1;
+}
+.faculty-dialog { border-radius: 20px; box-shadow: 0 24px 80px rgba(38,61,80,.24); }
+.faculty-dialog::backdrop { background: rgba(38,61,80,.58); }
+.faculty-fields input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.faculty-fields select, .faculty-fields textarea, .faculty-picker select {
+    background-color: #F9FBFC;
+    border-color: #CCDCE7;
+    border-radius: 10px;
+}
+.faculty-fields input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus,
+.faculty-fields select:focus, .faculty-fields textarea:focus, .faculty-picker select:focus {
+    background-color: #FFFFFF;
+    border-color: #4A7796;
+    box-shadow: 0 0 0 4px rgba(74,119,150,.13);
+}
+.faculty-fields input:disabled, .faculty-fields select:disabled, .faculty-fields textarea:disabled { background-color: #E8F0F5; }
+.faculty-fields fieldset, .faculty-picker { background: #F9FBFC; border-color: #DCE5EC; border-radius: 14px; }
+.faculty-fields > .button, .faculty-fields > .button.primary {
+    background: linear-gradient(135deg,#4A7796,#34566F);
+    border-color: #34566F;
+    box-shadow: 0 4px 12px rgba(52,86,111,.16);
+}
+.faculty-fields > .button:hover:not(:disabled) { background: #263D50; border-color: #263D50; }
+.faculty-fields > .button:disabled { opacity: .65; cursor: not-allowed; box-shadow: none; }
+.analytics-table-wrap { border-radius: 13px; background: #FFFFFF; }
+.analytics-table caption { background: #FFFFFF; padding: 1rem; }
+.analytics-table thead { background: #E8F0F5; color: #263D50; }
+.analytics-table th, .analytics-table td { padding: .85rem 1rem; }
+.analytics-table tbody tr:nth-child(even) { background: #F9FBFC; }
+.analytics-table tbody tr:hover { background: #E8F0F5; }
+[data-scanner] { background: #F4F7FA; border-color: #CCDCE7; }
+[data-scanner] video, .faculty-scan-preview { background: #263D50; }
+@media (max-width: 480px) {
+    .faculty-page-heading, .faculty-panel, .faculty-summary, .faculty-dialog { border-radius: 14px; }
+    .analytics-table th, .analytics-table td { padding: .7rem; }
+}
+
+/* Faculty management view refinements */
+.faculty-status[data-status="approved"], .faculty-status[data-status="published"] { color:#166534; background:#ECFDF3; border-color:#BBF7D0; }
+.faculty-status[data-status="pending"] { color:#92400E; background:#FFFBEB; border-color:#FDE68A; }
+.faculty-status[data-status="declined"], .faculty-status[data-status="cancelled"] { color:#991B1B; background:#FEF2F2; border-color:#FECACA; }
+.faculty-row .faculty-danger-action { color:#991B1B; background:#FFF; border-color:#FECACA; }
+.faculty-row .faculty-danger-action:hover { color:#991B1B; background:#FEF2F2; border-color:#FCA5A5; }
+.faculty-summary-description { color:#64748B; font-size:.85rem; line-height:1.6; margin:.8rem 0; }
+.faculty-note[role="status"] { color:#166534; background:#ECFDF3; border-color:#BBF7D0; border-left-color:#16A34A; }
+.faculty-note[role="alert"] { color:#991B1B; background:#FEF2F2; border-color:#FECACA; border-left-color:#DC2626; }
+.faculty-row .faculty-toolbar { margin-bottom:0; }
+.faculty-row .actions { gap:.65rem; flex-wrap:wrap; }
+.faculty-row .venue-decline-callout { padding:1rem; border:1px solid #FECACA; border-radius:10px; background:#FEF2F2; color:#991B1B; }
+.faculty-row .venue-decline-callout p { color:inherit; }
+
+.announcement-form fieldset, .scanner-workspace fieldset { min-width: 0; }
+.announcement-preview p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.scanner-workspace .panel + .panel { margin-top: 1rem; }
+.scanner-workspace video { max-width: min(100%, 28rem); }
+.scanner-workspace .calendar-page-hero { flex-wrap: wrap; }
+
+.analytics-filter-toolbar label { min-width: 0; }
+.analytics-filter-toolbar select { width: 100%; min-width: 0; min-height: 42px; text-overflow: ellipsis; }
+
+.faculty-profile-heading { display: flex; align-items: center; gap: 1rem; }
+.faculty-profile-heading :is(h3,p) { margin: 0; }
+.faculty-profile-initial {
+    display: grid; place-items: center; width: 3rem; height: 3rem; flex: 0 0 3rem;
+    border-radius: .8rem; background: var(--brand-soft); color: var(--brand-navy); font-size: 1.3rem; font-weight: 750;
+}
+
+.attendance-overview { display: grid; gap: var(--brand-space-6); min-width: 0; margin-top: var(--brand-space-5); }
+.attendance-overview .attendance-card { margin: 0; padding: var(--brand-space-5); background: #fff; }
+.attendance-card > h3 { margin: 0 0 var(--brand-space-3); overflow-wrap: anywhere; }
+.attendance-card > .faculty-status { margin-bottom: var(--brand-space-2); }
+.attendance-event-details { display: grid; gap: var(--brand-space-3); margin: 0; }
+.attendance-event-details > div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--brand-space-2); }
+.attendance-event-details dt { color: var(--brand-muted); font-weight: 650; }
+.attendance-event-details dd { margin: 0; overflow-wrap: anywhere; }
+.attendance-scan-action {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: var(--brand-space-3); margin-top: var(--brand-space-4); padding-top: var(--brand-space-4);
+    border-top: 1px solid var(--brand-panel-border);
+}
+.attendance-scan-action p { margin: 0; }
+.attendance-overview .analytics-metrics { gap: var(--brand-space-3); }
+.attendance-records { list-style: none; margin: 0; padding: 0; max-block-size: 20rem; overflow-y: auto; scrollbar-width: thin; }
+.attendance-records li {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--brand-space-2);
+    padding: var(--brand-space-3) 0; border-bottom: 1px solid var(--brand-panel-border); overflow-wrap: anywhere;
+}
+.attendance-records li:last-child { border-bottom: 0; }
+.attendance-records time { color: var(--brand-muted); }

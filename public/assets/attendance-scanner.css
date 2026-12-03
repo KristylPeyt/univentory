@@ -1,0 +1,1178 @@
+/* ==================================================
+   UNIVENTORY — STUDENT ATTENDANCE SCANNER
+   ================================================== */
+
+
+/* ==================================================
+   01. DESIGN VARIABLES
+   ================================================== */
+
+.scanner-workspace {
+    --scanner-primary: #4A7796;
+    --scanner-primary-dark: #34566F;
+    --scanner-navy: #263D50;
+    --scanner-secondary: #7296AF;
+
+    --scanner-ink: #111111;
+    --scanner-muted: #64748B;
+
+    --scanner-white: #FFFFFF;
+    --scanner-page: #F4F7FA;
+    --scanner-surface: #F9FBFC;
+    --scanner-soft: #E8F0F5;
+    --scanner-border: #DCE5EC;
+    --scanner-accent: #A9C0D1;
+
+    --scanner-success: #15803D;
+    --scanner-success-bg: #F0FDF4;
+
+    --scanner-danger: #B91C1C;
+    --scanner-danger-bg: #FEF2F2;
+
+    --scanner-warning: #92400E;
+    --scanner-warning-bg: #FFFBEB;
+
+    --scanner-shadow:
+        0 4px 18px rgba(38, 61, 80, 0.06);
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+
+    color: var(--scanner-ink);
+}
+
+.scanner-workspace,
+.scanner-workspace * {
+    box-sizing: border-box;
+}
+
+.scanner-workspace [hidden] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   02. PAGE HEADER
+   ================================================== */
+
+.scanner-workspace .calendar-page-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 26px 28px;
+    margin: 0 0 24px;
+
+    background: linear-gradient(
+        135deg,
+        #263D50 0%,
+        #34566F 60%,
+        #4A7796 100%
+    );
+
+    border: none;
+    border-radius: 16px;
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 6px 20px rgba(38, 61, 80, 0.12);
+
+    overflow: hidden;
+}
+
+.scanner-workspace .calendar-page-hero > div {
+    position: relative;
+    z-index: 1;
+
+    flex: 1;
+    min-width: 220px;
+}
+
+.scanner-workspace .calendar-page-hero h1 {
+    margin: 0 0 9px;
+
+    color: #FFFFFF;
+
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+}
+
+.scanner-workspace .calendar-page-hero p {
+    max-width: 580px;
+    margin: 0;
+
+    color: #E8F0F5;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.scanner-workspace .calendar-page-hero::after {
+    content: "";
+
+    position: absolute;
+    top: -100px;
+    right: -70px;
+
+    width: 240px;
+    height: 240px;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   03. MAIN CONTENT PANELS
+   ================================================== */
+
+.scanner-workspace > .panel {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 22px;
+    padding: 24px;
+
+    background: var(--scanner-white);
+
+    border: 1px solid var(--scanner-border);
+    border-radius: 16px;
+
+    box-shadow: var(--scanner-shadow);
+}
+
+.scanner-workspace > .panel h2 {
+    margin: 0 0 12px;
+
+    color: var(--scanner-ink);
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.scanner-workspace > .panel p {
+    color: var(--scanner-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ==================================================
+   04. SHARED BUTTON STYLING
+   ================================================== */
+
+.scanner-workspace .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: auto;
+    min-width: 0;
+    min-height: 42px;
+
+    margin: 0;
+    padding: 10px 18px;
+
+    background: #FFFFFF;
+    color: var(--scanner-primary-dark);
+
+    border: 1px solid var(--scanner-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.scanner-workspace .button:hover {
+    background: var(--scanner-soft);
+    color: var(--scanner-primary-dark);
+    border-color: var(--scanner-accent);
+}
+
+.scanner-workspace .button.primary {
+    background: var(--scanner-primary-dark);
+    color: #FFFFFF;
+
+    border-color: var(--scanner-primary-dark);
+}
+
+.scanner-workspace .button.primary:hover {
+    background: var(--scanner-navy);
+    color: #FFFFFF;
+
+    border-color: var(--scanner-navy);
+
+    box-shadow:
+        0 4px 10px rgba(38, 61, 80, 0.12);
+}
+
+.scanner-workspace .button:active {
+    transform: translateY(1px);
+}
+
+.scanner-workspace .button:focus-visible {
+    outline: 2px solid var(--scanner-primary);
+    outline-offset: 3px;
+}
+
+.scanner-workspace .button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* Back to Attendance button */
+
+.scanner-workspace .calendar-page-hero .button {
+    position: relative;
+    z-index: 1;
+
+    flex-shrink: 0;
+
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.scanner-workspace .calendar-page-hero .button:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+}
+
+
+/* ==================================================
+   05. EVENT FILTER
+   ================================================== */
+
+.scanner-workspace .attendance-filter-panel {
+    padding: 24px;
+}
+
+.scanner-workspace .attendance-filter-form {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 14px;
+
+    width: 100%;
+    margin: 0 0 24px;
+    padding: 0 0 24px;
+
+    border-bottom: 1px solid var(--scanner-border);
+}
+
+.scanner-workspace .attendance-filter-field {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 8px;
+
+    min-width: 0;
+    width: auto;
+
+    margin: 0;
+    padding: 0;
+}
+
+.scanner-workspace .attendance-filter-field span {
+    color: var(--scanner-ink);
+
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.scanner-workspace .attendance-filter-field select {
+    display: block;
+
+    width: 100%;
+    height: 42px;
+    min-height: 42px;
+
+    margin: 0;
+    padding: 0 38px 0 13px;
+
+    background-color: var(--scanner-surface);
+    color: var(--scanner-ink);
+
+    border: 1px solid var(--scanner-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.scanner-workspace .attendance-filter-field select:hover {
+    border-color: var(--scanner-accent);
+}
+
+.scanner-workspace .attendance-filter-field select:focus {
+    outline: none;
+
+    border-color: var(--scanner-primary);
+
+    box-shadow:
+        0 0 0 3px rgba(74, 119, 150, 0.12);
+}
+
+
+/* Keep Load event on the same line */
+
+.scanner-workspace .attendance-filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.scanner-workspace .attendance-filter-actions .button {
+    width: auto;
+    min-width: 125px;
+
+    height: 42px;
+    min-height: 42px;
+
+    margin: 0;
+    padding: 0 20px;
+}
+
+
+/* ==================================================
+   06. SELECTED EVENT INFORMATION
+   ================================================== */
+
+.scanner-workspace .attendance-filter-panel > h2 {
+    margin: 0 0 8px;
+
+    color: var(--scanner-ink);
+
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+
+    overflow-wrap: anywhere;
+}
+
+.scanner-workspace .attendance-filter-panel > h2 + p {
+    margin: 0 0 22px;
+    padding: 12px 15px;
+
+    background: var(--scanner-soft);
+
+    border: 1px solid var(--scanner-border);
+    border-radius: 9px;
+
+    color: var(--scanner-primary-dark);
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   07. SCANNER FORM
+   ================================================== */
+
+.scanner-workspace form[data-scanner] {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+.scanner-workspace .faculty-scan-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 22px;
+
+    background: var(--scanner-surface);
+
+    border: 1px solid var(--scanner-border);
+    border-radius: 14px;
+}
+
+.scanner-workspace .faculty-scan-fields legend {
+    width: auto;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0 10px;
+
+    color: var(--scanner-navy);
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+
+/* ==================================================
+   08. CAMERA ACTION BUTTONS
+   ================================================== */
+
+.scanner-workspace .faculty-scan-fields .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+.scanner-workspace button[data-camera] {
+    background: var(--scanner-primary-dark);
+    color: #FFFFFF;
+
+    border-color: var(--scanner-primary-dark);
+}
+
+.scanner-workspace button[data-camera]:hover {
+    background: var(--scanner-navy);
+    border-color: var(--scanner-navy);
+}
+
+.scanner-workspace button[data-stop-camera] {
+    background: var(--scanner-danger-bg);
+    color: var(--scanner-danger);
+
+    border-color: #FECACA;
+}
+
+.scanner-workspace button[data-stop-camera]:hover {
+    background: #FEE2E2;
+    color: #991B1B;
+    border-color: #FCA5A5;
+}
+
+.scanner-workspace button[data-switch-camera] {
+    background: var(--scanner-soft);
+    color: var(--scanner-primary-dark);
+
+    border-color: var(--scanner-border);
+}
+
+.scanner-workspace button[data-switch-camera]:hover {
+    background: #DCEAF3;
+    border-color: var(--scanner-accent);
+}
+
+
+/* ==================================================
+   09. CAMERA PREVIEW
+   ================================================== */
+
+.scanner-workspace .faculty-scan-preview {
+    display: block;
+
+    width: 100%;
+    max-width: 520px;
+
+    height: auto;
+    max-height: 360px;
+    aspect-ratio: 4 / 3;
+
+    margin: 0 auto;
+
+    background: #182A38;
+
+    border: 2px solid var(--scanner-primary);
+    border-radius: 14px;
+
+    object-fit: contain;
+
+    box-shadow:
+        0 5px 18px rgba(38, 61, 80, 0.12);
+}
+
+
+/* ==================================================
+   10. FORM LABELS
+   ================================================== */
+
+.scanner-workspace .faculty-scan-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--scanner-ink);
+
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+
+/* ==================================================
+   11. QR IMAGE UPLOAD
+   ================================================== */
+
+.scanner-workspace input[data-qr-image] {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+
+    margin: 0;
+    padding: 8px;
+
+    background: #FFFFFF;
+    color: var(--scanner-muted);
+
+    border: 1px dashed var(--scanner-accent);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.scanner-workspace input[data-qr-image]:hover {
+    background: var(--scanner-soft);
+    border-color: var(--scanner-primary);
+}
+
+.scanner-workspace
+input[data-qr-image]::file-selector-button {
+    min-height: 34px;
+
+    margin: 0 12px 0 0;
+    padding: 7px 14px;
+
+    background: var(--scanner-soft);
+    color: var(--scanner-primary-dark);
+
+    border: 1px solid var(--scanner-border);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.scanner-workspace
+input[data-qr-image]::file-selector-button:hover {
+    background: var(--scanner-primary-dark);
+    color: #FFFFFF;
+}
+
+.scanner-workspace input[data-qr-image]:focus-visible {
+    outline: 2px solid var(--scanner-primary);
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   12. SCANNER STATUS MESSAGE
+   ================================================== */
+
+.scanner-workspace [data-scan-status] {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 13px 15px;
+
+    background: var(--scanner-soft);
+    color: var(--scanner-primary-dark);
+
+    border: 1px solid var(--scanner-border);
+    border-left: 3px solid var(--scanner-primary);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.65;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   13. MANUAL STUDENT CODE INPUT
+   ================================================== */
+
+.scanner-workspace
+.faculty-scan-fields input[name="pass"] {
+    display: block;
+
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+
+    margin: 0;
+    padding: 0 14px;
+
+    background: #FFFFFF;
+    color: var(--scanner-ink);
+
+    border: 1px solid var(--scanner-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.scanner-workspace
+.faculty-scan-fields input[name="pass"]:hover {
+    border-color: var(--scanner-accent);
+}
+
+.scanner-workspace
+.faculty-scan-fields input[name="pass"]:focus {
+    outline: none;
+
+    border-color: var(--scanner-primary);
+
+    box-shadow:
+        0 0 0 3px rgba(74, 119, 150, 0.12);
+}
+
+.scanner-workspace
+.faculty-scan-fields input[name="pass"]::placeholder {
+    color: #64748B;
+}
+
+
+/* ==================================================
+   14. CHECK IN BUTTON
+   ================================================== */
+
+.scanner-workspace
+.faculty-scan-fields > button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 44px;
+
+    margin: 2px 0 0;
+    padding: 11px 20px;
+
+    background: var(--scanner-primary-dark);
+    color: #FFFFFF;
+
+    border: 1px solid var(--scanner-primary-dark);
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.scanner-workspace
+.faculty-scan-fields > button[type="submit"]:hover {
+    background: var(--scanner-navy);
+    border-color: var(--scanner-navy);
+
+    box-shadow:
+        0 4px 12px rgba(38, 61, 80, 0.12);
+}
+
+
+/* ==================================================
+   15. EVENT SWITCH WARNING
+   ================================================== */
+
+.scanner-workspace [data-attendance-switch] {
+    margin: 0;
+    padding: 12px 15px;
+
+    background: var(--scanner-warning-bg);
+    color: var(--scanner-warning);
+
+    border: 1px solid #FDE68A;
+    border-left: 3px solid #D97706;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   16. SUCCESS AND ERROR MESSAGES
+   ================================================== */
+
+.scanner-workspace .faculty-note {
+    width: 100%;
+
+    margin: 0 0 20px;
+    padding: 14px 16px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.scanner-workspace .faculty-note[role="alert"] {
+    background: var(--scanner-danger-bg);
+    color: var(--scanner-danger);
+
+    border: 1px solid #FECACA;
+    border-left: 4px solid #DC2626;
+}
+
+.scanner-workspace .faculty-note[role="status"] {
+    background: var(--scanner-success-bg);
+    color: var(--scanner-success);
+
+    border: 1px solid #BBF7D0;
+    border-left: 4px solid #16A34A;
+}
+
+
+/* ==================================================
+   17. NO EVENT SELECTED
+   ================================================== */
+
+.scanner-workspace .attendance-filter-panel > p:last-child {
+    margin: 0;
+    padding: 22px 18px;
+
+    background: var(--scanner-surface);
+    color: var(--scanner-muted);
+
+    border: 1px dashed var(--scanner-accent);
+    border-radius: 10px;
+
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+
+/* ==================================================
+   18. RECENT CHECK-INS
+   ================================================== */
+
+.scanner-workspace > .panel:not(.attendance-filter-panel) {
+    padding: 22px 24px;
+}
+
+.scanner-workspace
+> .panel:not(.attendance-filter-panel) > h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0 0 18px;
+    padding: 0 0 16px;
+
+    color: var(--scanner-navy);
+
+    border-bottom: 1px solid var(--scanner-border);
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.scanner-workspace
+> .panel:not(.attendance-filter-panel) > h2::before {
+    content: "";
+
+    width: 4px;
+    height: 22px;
+    flex-shrink: 0;
+
+    background: var(--scanner-primary);
+    border-radius: 4px;
+}
+
+
+/* Recent check-ins scrollable list */
+
+.scanner-workspace > .panel > ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    max-height: 320px;
+
+    margin: 0;
+    padding: 2px 5px 2px 2px;
+
+    list-style: none;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #A9C0D1 #F4F7FA;
+    scrollbar-gutter: stable;
+
+    overscroll-behavior-y: contain;
+}
+
+
+/* Individual attendance record */
+
+.scanner-workspace > .panel > ul > li {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 56px;
+
+    margin: 0;
+    padding: 14px 16px;
+
+    background: var(--scanner-surface);
+    color: var(--scanner-ink);
+
+    border: 1px solid var(--scanner-border);
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.scanner-workspace > .panel > ul > li::before {
+    content: "\2713";
+
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+
+    background: #DCFCE7;
+    color: #15803D;
+
+    border: 1px solid #BBF7D0;
+    border-radius: 50%;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.scanner-workspace > .panel > ul > li:hover {
+    background: var(--scanner-soft);
+    border-color: var(--scanner-accent);
+}
+
+
+/* Empty recent check-ins */
+
+.scanner-workspace
+> .panel:not(.attendance-filter-panel) > p {
+    margin: 0;
+    padding: 25px 18px;
+
+    background: var(--scanner-surface);
+    color: var(--scanner-muted);
+
+    border: 1px dashed var(--scanner-accent);
+    border-radius: 10px;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* ==================================================
+   19. CUSTOM SCROLLBAR
+   ================================================== */
+
+.scanner-workspace > .panel > ul::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scanner-workspace
+> .panel > ul::-webkit-scrollbar-track {
+    background: #F4F7FA;
+    border-radius: 10px;
+}
+
+.scanner-workspace
+> .panel > ul::-webkit-scrollbar-thumb {
+    background: #A9C0D1;
+    border-radius: 10px;
+}
+
+.scanner-workspace
+> .panel > ul::-webkit-scrollbar-thumb:hover {
+    background: #4A7796;
+}
+
+
+/* ==================================================
+   20. TABLET RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 900px) {
+
+    .scanner-workspace {
+        padding: 22px 20px 36px;
+    }
+
+    .scanner-workspace .calendar-page-hero {
+        padding: 24px;
+    }
+
+    .scanner-workspace > .panel {
+        padding: 20px;
+    }
+
+    .scanner-workspace .faculty-scan-fields {
+        padding: 20px;
+    }
+}
+
+
+/* ==================================================
+   21. MOBILE RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    .scanner-workspace {
+        padding: 16px 12px 28px;
+    }
+
+    .scanner-workspace .calendar-page-hero {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 16px;
+
+        padding: 20px;
+        margin-bottom: 18px;
+
+        border-radius: 13px;
+    }
+
+    .scanner-workspace .calendar-page-hero > div {
+        min-width: 0;
+    }
+
+    .scanner-workspace .calendar-page-hero h1 {
+        font-size: 22px;
+    }
+
+    .scanner-workspace .calendar-page-hero p {
+        font-size: 13px;
+    }
+
+    .scanner-workspace .calendar-page-hero .button {
+        width: 100%;
+    }
+
+    .scanner-workspace > .panel {
+        padding: 16px;
+        margin-bottom: 16px;
+
+        border-radius: 13px;
+    }
+
+    .scanner-workspace .attendance-filter-form {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 12px;
+
+        margin-bottom: 18px;
+        padding-bottom: 18px;
+    }
+
+    .scanner-workspace .attendance-filter-field,
+    .scanner-workspace .attendance-filter-actions,
+    .scanner-workspace
+    .attendance-filter-actions .button {
+        width: 100%;
+    }
+
+    .scanner-workspace
+    .attendance-filter-panel > h2 {
+        font-size: 18px;
+    }
+
+    .scanner-workspace .faculty-scan-fields {
+        gap: 16px;
+
+        padding: 16px;
+
+        border-radius: 11px;
+    }
+
+    .scanner-workspace .faculty-scan-fields legend {
+        font-size: 16px;
+    }
+
+    .scanner-workspace .faculty-scan-fields .actions {
+        gap: 8px;
+    }
+
+    .scanner-workspace
+    .faculty-scan-fields .actions .button {
+        flex: 1 1 120px;
+    }
+
+    .scanner-workspace .faculty-scan-preview {
+        max-width: 100%;
+        max-height: 280px;
+
+        border-radius: 10px;
+    }
+
+    .scanner-workspace
+    > .panel:not(.attendance-filter-panel) {
+        padding: 16px;
+    }
+
+    .scanner-workspace > .panel > ul {
+        max-height: 280px;
+    }
+
+    .scanner-workspace > .panel > ul > li {
+        padding: 12px;
+        font-size: 12px;
+    }
+}
+
+
+/* ==================================================
+   22. SMALL MOBILE SCREENS
+   ================================================== */
+
+@media (max-width: 380px) {
+
+    .scanner-workspace .calendar-page-hero h1 {
+        font-size: 20px;
+    }
+
+    .scanner-workspace .faculty-scan-fields {
+        padding: 12px;
+    }
+
+    .scanner-workspace
+    .faculty-scan-fields .actions .button {
+        flex-basis: 100%;
+    }
+
+    .scanner-workspace
+    input[data-qr-image]::file-selector-button {
+        margin-right: 6px;
+        padding: 7px 9px;
+    }
+}
+
+
+/* ==================================================
+   23. ACCESSIBILITY — REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scanner-workspace *,
+    .scanner-workspace *::before,
+    .scanner-workspace *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .scanner-workspace .button:active {
+        transform: none;
+    }
+}

@@ -1,0 +1,1510 @@
+
+/* =========================================================
+   UNIVENTORY — EVENT FEEDBACK & REPORTS
+
+   Steel Blue:    #4A7796
+   Deep Blue:     #34566F
+   Dark Slate:    #263D50
+   Near-Black:    #111111
+   White:         #FFFFFF
+========================================================= */
+
+
+/* =========================================================
+   01. THEME VARIABLES
+========================================================= */
+
+.event-feedback-page {
+    --fb-primary: #4A7796;
+    --fb-dark: #34566F;
+    --fb-navy: #263D50;
+    --fb-ink: #111111;
+    --fb-muted: #64748B;
+    --fb-accent: #A9C0D1;
+    --fb-soft: #E8F0F5;
+    --fb-border: #DCE5EC;
+    --fb-surface: #F9FBFC;
+    --fb-background: #F4F7FA;
+    --fb-white: #FFFFFF;
+    --fb-transition: .25s ease;
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 10px 0 40px;
+
+    color: var(--fb-ink);
+}
+
+.event-feedback-page,
+.event-feedback-page * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   02. PAGE HEADING
+========================================================= */
+
+.feedback-page-heading {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 25px;
+    padding: 32px 35px;
+
+    background: linear-gradient(
+        125deg,
+        #263D50 0%,
+        #34566F 55%,
+        #4A7796 100%
+    );
+
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 30px rgba(38, 61, 80, .12);
+}
+
+.feedback-page-heading::before,
+.feedback-page-heading::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.feedback-page-heading::before {
+    width: 280px;
+    height: 280px;
+
+    top: -130px;
+    right: -45px;
+}
+
+.feedback-page-heading::after {
+    width: 370px;
+    height: 370px;
+
+    top: -175px;
+    right: -90px;
+}
+
+.feedback-page-intro {
+    min-width: 0;
+}
+
+.feedback-page-eyebrow {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #BCD3E3;
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.event-feedback-page .feedback-page-heading .page-title {
+    margin: 0 0 10px;
+    padding: 0;
+
+    background: none;
+    border: none;
+    box-shadow: none;
+
+    color: #FFFFFF;
+
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+}
+
+.feedback-page-heading .page-title::before,
+.feedback-page-heading .page-title::after {
+    display: none;
+}
+
+.feedback-page-heading p {
+    max-width: 650px;
+
+    margin: 0;
+
+    color: #DCE5EC;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.feedback-role-label {
+    flex-shrink: 0;
+
+    padding: 10px 15px;
+
+    background: rgba(255, 255, 255, .10);
+
+    border: 1px solid rgba(255, 255, 255, .20);
+    border-radius: 30px;
+
+    color: #FFFFFF;
+
+    font-size: 11px;
+    font-weight: 650;
+
+    backdrop-filter: blur(10px);
+}
+
+
+/* =========================================================
+   03. CONTENT LAYOUT
+========================================================= */
+
+.event-feedback-page .feedback-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 22px;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   04. NAVIGATION TABS
+========================================================= */
+
+.event-feedback-page .feedback-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 0;
+    padding: 9px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--fb-border);
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 15px rgba(38, 61, 80, .04);
+}
+
+.event-feedback-page .feedback-options .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    color: var(--fb-muted);
+
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.5;
+
+    text-decoration: none;
+
+    box-shadow: none;
+
+    transition:
+        background var(--fb-transition),
+        color var(--fb-transition),
+        border-color var(--fb-transition);
+}
+
+.event-feedback-page .feedback-options .button svg {
+    flex-shrink: 0;
+}
+
+.event-feedback-page .feedback-options .button:hover {
+    background: var(--fb-soft);
+    color: var(--fb-dark);
+
+    transform: none;
+}
+
+.event-feedback-page .feedback-options .button.primary,
+.event-feedback-page .feedback-options [aria-current="page"] {
+    background: linear-gradient(
+        135deg,
+        #4A7796,
+        #34566F
+    );
+
+    border-color: transparent;
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 4px 12px rgba(52, 86, 111, .18);
+}
+
+
+/* =========================================================
+   05. MAIN FEEDBACK CARD
+========================================================= */
+
+.event-feedback-page .form-panel.event-feedback {
+    display: block;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--fb-border);
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 40px rgba(38, 61, 80, .07),
+        0 3px 10px rgba(38, 61, 80, .03);
+
+    animation: feedbackAppear .4s ease-out;
+}
+
+
+/* =========================================================
+   06. FEEDBACK CARD HEADER
+========================================================= */
+
+.event-feedback-page .feedback-card-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    margin: 0;
+    padding: 26px 30px;
+
+    background: linear-gradient(
+        135deg,
+        #E8F0F5,
+        #F4F7FA
+    );
+
+    border-bottom: 1px solid var(--fb-border);
+}
+
+.feedback-heading-icon {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 58px;
+    height: 58px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #CCDCE7;
+    border-radius: 15px;
+
+    color: var(--fb-primary);
+
+    box-shadow:
+        0 4px 12px rgba(74, 119, 150, .07);
+}
+
+.feedback-heading-text {
+    min-width: 0;
+}
+
+.feedback-card-eyebrow {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--fb-primary);
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+}
+
+.event-feedback-page .feedback-card-heading h2 {
+    margin: 0 0 7px;
+
+    color: var(--fb-navy);
+
+    font-size: clamp(21px, 3vw, 27px);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -.6px;
+}
+
+.event-feedback-page .feedback-card-heading p {
+    margin: 0;
+
+    color: var(--fb-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   07. FORM LAYOUT
+========================================================= */
+
+.event-feedback-page .event-feedback .feedback-form {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+
+    gap: 22px;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 30px;
+}
+
+.event-feedback-page .feedback-full-width {
+    grid-column: 1 / -1;
+}
+
+.event-feedback-page .feedback-form input[type="hidden"] {
+    display: none;
+}
+
+
+/* =========================================================
+   08. FORM SECTION HEADINGS
+========================================================= */
+
+.feedback-section-heading {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    margin: 0;
+}
+
+.feedback-section-heading > span {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    background: var(--fb-soft);
+
+    border: 1px solid var(--fb-border);
+    border-radius: 10px;
+
+    color: var(--fb-dark);
+
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.feedback-section-heading h3 {
+    margin: 0 0 5px;
+
+    color: var(--fb-navy);
+
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.feedback-section-heading p {
+    margin: 0;
+
+    color: var(--fb-muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.feedback-section-divider {
+    margin-top: 5px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--fb-border);
+}
+
+
+/* =========================================================
+   09. FORM LABELS
+========================================================= */
+
+.event-feedback-page .event-feedback form label {
+    display: grid;
+    align-content: start;
+
+    gap: 9px;
+
+    min-width: 0;
+
+    margin: 0;
+
+    color: #334155;
+
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   10. SELECT FIELDS
+========================================================= */
+
+.event-feedback-page .event-feedback select {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 51px;
+
+    margin: 0;
+    padding: 12px 42px 12px 15px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-color: var(--fb-surface);
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%234A7796' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 18px;
+
+    border: 1px solid #CCDCE7;
+    border-radius: 11px;
+
+    outline: none;
+
+    color: var(--fb-ink);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--fb-transition),
+        border-color var(--fb-transition),
+        box-shadow var(--fb-transition);
+}
+
+.event-feedback-page .event-feedback select:required:invalid {
+    color: var(--fb-muted);
+}
+
+.event-feedback-page .event-feedback select option {
+    background: #FFFFFF;
+    color: #111111;
+}
+
+.event-feedback-page .event-feedback select:hover {
+    border-color: var(--fb-accent);
+}
+
+.event-feedback-page .event-feedback select:focus {
+    background-color: #FFFFFF;
+
+    border-color: var(--fb-primary);
+
+    box-shadow:
+        0 0 0 4px rgba(74, 119, 150, .12);
+}
+
+
+/* =========================================================
+   11. TEXTAREA
+========================================================= */
+
+.event-feedback-page .feedback-comment {
+    grid-column: 1 / -1;
+}
+
+.event-feedback-page .event-feedback textarea {
+    display: block;
+
+    width: 100%;
+    min-height: 135px;
+
+    margin: 0;
+    padding: 15px;
+
+    background: var(--fb-surface);
+
+    border: 1px solid #CCDCE7;
+    border-radius: 12px;
+
+    outline: none;
+
+    color: var(--fb-ink);
+
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.8;
+
+    resize: vertical;
+
+    transition:
+        background var(--fb-transition),
+        border-color var(--fb-transition),
+        box-shadow var(--fb-transition);
+}
+
+.event-feedback-page .event-feedback textarea::placeholder {
+    color: var(--fb-muted);
+    font-weight: 400;
+}
+
+.event-feedback-page .event-feedback textarea:hover {
+    border-color: var(--fb-accent);
+}
+
+.event-feedback-page .event-feedback textarea:focus {
+    background: #FFFFFF;
+
+    border-color: var(--fb-primary);
+
+    box-shadow:
+        0 0 0 4px rgba(74, 119, 150, .12);
+}
+
+.feedback-field-hint {
+    display: block;
+
+    color: var(--fb-muted);
+
+    font-size: 11px;
+    font-weight: 400;
+
+    text-align: right;
+}
+
+
+/* =========================================================
+   12. FORM ACTIONS
+========================================================= */
+
+.feedback-form-actions {
+    grid-column: 1 / -1;
+
+    display: flex;
+    justify-content: flex-end;
+
+    padding-top: 5px;
+}
+
+.event-feedback-page .feedback-form-actions .button.primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    min-width: 190px;
+    min-height: 49px;
+
+    padding: 13px 24px;
+
+    background: linear-gradient(
+        135deg,
+        #4A7796,
+        #34566F
+    );
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 15px rgba(52, 86, 111, .18);
+
+    transition:
+        background var(--fb-transition),
+        box-shadow var(--fb-transition),
+        transform var(--fb-transition);
+}
+
+.feedback-form-actions .button svg {
+    flex-shrink: 0;
+
+    transition: transform var(--fb-transition);
+}
+
+.event-feedback-page .feedback-form-actions .button.primary:hover {
+    background: linear-gradient(
+        135deg,
+        #34566F,
+        #263D50
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 22px rgba(52, 86, 111, .23);
+}
+
+.feedback-form-actions .button:hover svg {
+    transform: translateX(3px);
+}
+
+.event-feedback-page .feedback-form-actions .button.primary:active {
+    transform: translateY(0);
+}
+
+.event-feedback-page .event-feedback button:disabled {
+    opacity: .65;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* =========================================================
+   13. ALERT MESSAGES
+========================================================= */
+
+.feedback-alert {
+    display: grid;
+
+    gap: 6px;
+
+    margin: 22px 30px 0;
+    padding: 15px 18px;
+
+    border: 1px solid;
+    border-left: 4px solid;
+    border-radius: 11px;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+    animation: feedbackAppear .3s ease-out;
+}
+
+.feedback-alert strong {
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.feedback-alert p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.feedback-success {
+    background: #ECFDF3;
+
+    border-color: #BBF7D0;
+    border-left-color: #16A34A;
+
+    color: #166534;
+}
+
+.feedback-error {
+    background: #FEF2F2;
+
+    border-color: #FECACA;
+    border-left-color: #DC2626;
+
+    color: #991B1B;
+}
+
+
+/* =========================================================
+   14. EMPTY STATE
+========================================================= */
+
+.feedback-empty-wrapper {
+    padding: 30px;
+}
+
+.event-feedback-page .feedback-empty-wrapper .empty-state {
+    display: grid;
+    place-items: center;
+
+    gap: 12px;
+
+    min-height: 200px;
+
+    margin: 0;
+    padding: 30px;
+
+    background: var(--fb-surface);
+
+    border: 1px dashed var(--fb-accent);
+    border-radius: 15px;
+
+    color: var(--fb-muted);
+
+    text-align: center;
+}
+
+.event-feedback-page .empty-state h2,
+.event-feedback-page .empty-state h3,
+.event-feedback-page .empty-state strong {
+    color: var(--fb-navy);
+}
+
+
+/* =========================================================
+   15. REVIEW RESULTS
+========================================================= */
+
+.event-feedback-page .feedback-results {
+    display: grid;
+
+    gap: 22px;
+
+    margin: 0;
+    padding: 30px;
+
+    background: var(--fb-background);
+
+    border-top: 1px solid var(--fb-border);
+}
+
+.feedback-results-heading h3 {
+    margin: 0 0 8px;
+
+    color: var(--fb-navy);
+
+    font-size: clamp(20px, 3vw, 25px);
+    font-weight: 750;
+    line-height: 1.4;
+    letter-spacing: -.5px;
+
+    overflow-wrap: anywhere;
+}
+
+.feedback-results-heading p {
+    margin: 0;
+
+    color: var(--fb-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   16. SUMMARY CARDS
+========================================================= */
+
+.feedback-summary {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 15px;
+}
+
+.feedback-summary-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 23px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--fb-border);
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 15px rgba(38, 61, 80, .04);
+}
+
+.feedback-summary-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #34566F,
+        #7296AF
+    );
+}
+
+.feedback-summary-card > span {
+    color: var(--fb-muted);
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.3px;
+}
+
+.feedback-summary-card > strong {
+    color: var(--fb-navy);
+
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.feedback-summary-card small {
+    color: var(--fb-muted);
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.feedback-summary-card strong small {
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   17. RATING PROGRESS BAR
+========================================================= */
+
+.feedback-rating-track {
+    width: 100%;
+    height: 7px;
+
+    margin-top: 5px;
+
+    background: var(--fb-soft);
+
+    border-radius: 30px;
+
+    overflow: hidden;
+}
+
+.feedback-rating-fill {
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #4A7796,
+        #7296AF
+    );
+
+    border-radius: inherit;
+}
+
+
+/* =========================================================
+   18. NO RESPONSES
+========================================================= */
+
+.feedback-no-responses {
+    display: grid;
+    justify-items: center;
+
+    gap: 12px;
+
+    padding: 40px 20px;
+
+    background: #FFFFFF;
+
+    border: 1px dashed var(--fb-accent);
+    border-radius: 15px;
+
+    text-align: center;
+}
+
+.feedback-no-responses svg {
+    color: var(--fb-primary);
+}
+
+.feedback-no-responses h4 {
+    margin: 0;
+
+    color: var(--fb-navy);
+
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.feedback-no-responses p {
+    margin: 0;
+
+    color: var(--fb-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   19. RESPONSE LIST
+========================================================= */
+
+.feedback-response-list {
+    display: grid;
+
+    gap: 16px;
+}
+
+.event-feedback-page .feedback-response {
+    display: grid;
+
+    gap: 18px;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 23px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--fb-border);
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 12px rgba(38, 61, 80, .035);
+
+    transition:
+        border-color var(--fb-transition),
+        box-shadow var(--fb-transition);
+}
+
+.event-feedback-page .feedback-response:hover {
+    border-color: var(--fb-accent);
+
+    box-shadow:
+        0 6px 18px rgba(38, 61, 80, .07);
+}
+
+
+/* =========================================================
+   20. RESPONSE HEADER
+========================================================= */
+
+.event-feedback-page .feedback-response-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--fb-border);
+}
+
+.feedback-response-rating {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 13px;
+
+    background: var(--fb-soft);
+
+    border: 1px solid #CCDCE7;
+    border-radius: 9px;
+
+    color: var(--fb-dark);
+
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.feedback-response-rating svg {
+    color: var(--fb-primary);
+}
+
+.feedback-response-meta {
+    color: var(--fb-muted);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.feedback-report-label {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 8px 12px;
+
+    background: #FFF7ED;
+
+    border: 1px solid #FED7AA;
+    border-radius: 8px;
+
+    color: #9A3412;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   21. RESPONSE REASON
+========================================================= */
+
+.feedback-response-reason {
+    display: grid;
+
+    gap: 7px;
+}
+
+.feedback-response-reason > span {
+    color: var(--fb-muted);
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+.feedback-response-reason > strong {
+    color: var(--fb-navy);
+
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   22. MULTIPLE-CHOICE ANSWERS
+========================================================= */
+
+.event-feedback-page .feedback-response .feedback-response-answers {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 0;
+
+    margin: 0;
+    padding: 6px 15px;
+
+    background: var(--fb-surface);
+
+    border: 1px solid var(--fb-border);
+    border-radius: 11px;
+}
+
+.feedback-response-answers dt,
+.feedback-response-answers dd {
+    min-width: 0;
+
+    margin: 0;
+    padding: 13px 0;
+
+    border-bottom: 1px solid var(--fb-border);
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.feedback-response-answers dt {
+    padding-right: 15px;
+
+    color: var(--fb-muted);
+
+    font-weight: 500;
+}
+
+.feedback-response-answers dd {
+    color: var(--fb-navy);
+
+    font-weight: 650;
+
+    text-align: right;
+}
+
+.feedback-response-answers dt:nth-last-child(2),
+.feedback-response-answers dd:last-child {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   23. RESPONSE COMMENT
+========================================================= */
+
+.feedback-response-comment {
+    padding: 16px;
+
+    background: var(--fb-background);
+
+    border: 1px solid var(--fb-border);
+    border-left: 3px solid var(--fb-primary);
+    border-radius: 10px;
+}
+
+.feedback-response-comment > span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--fb-primary);
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+.feedback-response-comment p {
+    margin: 0;
+
+    color: #334155;
+
+    font-size: 13px;
+    line-height: 1.85;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   24. PAGE FOOTER
+========================================================= */
+
+.feedback-page-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-top: 30px;
+
+    color: var(--fb-muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+.feedback-page-footer strong {
+    color: var(--fb-dark);
+
+    font-weight: 700;
+}
+
+.feedback-footer-dot {
+    width: 4px;
+    height: 4px;
+
+    background: var(--fb-accent);
+
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   25. ACCESSIBILITY
+========================================================= */
+
+.event-feedback-page a:focus-visible,
+.event-feedback-page button:focus-visible {
+    outline: 3px solid #7296AF;
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   26. ANIMATION
+========================================================= */
+
+@keyframes feedbackAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   27. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .feedback-page-heading {
+        padding: 26px;
+    }
+
+    .event-feedback-page .feedback-card-heading {
+        padding: 24px;
+    }
+
+    .event-feedback-page .event-feedback .feedback-form,
+    .event-feedback-page .feedback-results {
+        padding: 24px;
+    }
+
+    .event-feedback-page .event-feedback .feedback-form {
+        gap: 18px;
+    }
+
+    .feedback-alert {
+        margin-inline: 24px;
+    }
+
+    .feedback-empty-wrapper {
+        padding: 24px;
+    }
+
+}
+
+
+/* =========================================================
+   28. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .event-feedback-page {
+        padding: 5px 0 30px;
+    }
+
+    .feedback-page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 18px;
+
+        padding: 24px;
+
+        border-radius: 17px;
+    }
+
+    .feedback-role-label {
+        font-size: 10px;
+    }
+
+    .event-feedback-page .feedback-options {
+        gap: 6px;
+
+        padding: 7px;
+    }
+
+    .event-feedback-page .feedback-options .button {
+        flex: 1 1 auto;
+
+        padding: 11px 13px;
+
+        font-size: 11px;
+    }
+
+    .event-feedback-page .feedback-options .button svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .event-feedback-page .form-panel.event-feedback {
+        border-radius: 17px;
+    }
+
+    .event-feedback-page .feedback-card-heading {
+        align-items: flex-start;
+
+        gap: 13px;
+
+        padding: 20px;
+    }
+
+    .feedback-heading-icon {
+        width: 45px;
+        height: 45px;
+
+        border-radius: 12px;
+    }
+
+    .feedback-heading-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .event-feedback-page .event-feedback .feedback-form {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 19px;
+
+        padding: 20px;
+    }
+
+    .event-feedback-page .event-feedback select,
+    .event-feedback-page .event-feedback textarea {
+        font-size: 16px;
+    }
+
+    .feedback-form-actions {
+        justify-content: stretch;
+    }
+
+    .event-feedback-page .feedback-form-actions .button.primary {
+        width: 100%;
+    }
+
+    .event-feedback-page .feedback-results {
+        padding: 20px;
+    }
+
+    .feedback-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .event-feedback-page .feedback-response {
+        padding: 17px;
+    }
+
+    .feedback-alert {
+        margin: 18px 20px 0;
+    }
+
+    .feedback-empty-wrapper {
+        padding: 20px;
+    }
+
+}
+
+
+/* =========================================================
+   29. SMALL MOBILE SCREENS
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .feedback-page-heading,
+    .event-feedback-page .feedback-card-heading,
+    .event-feedback-page .event-feedback .feedback-form,
+    .event-feedback-page .feedback-results {
+        padding: 16px;
+    }
+
+    .event-feedback-page .feedback-response .feedback-response-answers {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feedback-response-answers dt {
+        padding-bottom: 4px;
+
+        border-bottom: none;
+    }
+
+    .feedback-response-answers dd {
+        padding-top: 0;
+
+        text-align: left;
+    }
+
+    .feedback-section-heading {
+        align-items: flex-start;
+    }
+
+}
+
+
+/* =========================================================
+   30. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .event-feedback-page *,
+    .event-feedback-page *::before,
+    .event-feedback-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+.event-feedback-page .feedback-event-context {
+  display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: start;
+  gap: .9rem; padding: 1rem; border: 1px solid var(--brand-panel-border);
+  border-radius: var(--brand-panel-radius); background: var(--brand-soft); overflow-wrap: anywhere;
+}
+.event-feedback-page .feedback-event-context .poster {
+  display: block; width: 100%; height: 6rem; object-fit: cover; border-radius: .55rem;
+}
+.event-feedback-page .feedback-event-context :is(h3, p) { margin: 0 0 .3rem; }

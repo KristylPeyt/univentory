@@ -1,0 +1,197 @@
+@import url("../../assets/brand.css");
+
+/* Shared visual styles for the UniVentory account pages. */
+:root {
+    --auth-ink: var(--brand-ink);
+    --auth-copy: #52647a;
+    --auth-blue: var(--brand-primary);
+    --auth-blue-hover: var(--brand-dark);
+    --auth-teal: var(--brand-dark);
+    --auth-teal-soft: var(--brand-soft);
+    --auth-border: #cbd8e4;
+    --auth-surface: #fff;
+    --auth-radius: calc(var(--brand-panel-radius) + .35rem);
+    --auth-control-radius: var(--brand-control-radius);
+    --auth-shadow: 0 22px 64px rgb(20 43 69 / 12%), 0 3px 10px rgb(20 43 69 / 4%);
+}
+
+body {
+    min-height: 100svh;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--auth-ink);
+    background:
+        radial-gradient(ellipse at top left, var(--brand-tint), transparent 54%),
+        radial-gradient(ellipse at bottom right, var(--brand-tint), transparent 50%),
+        var(--brand-page);
+}
+
+:is(.login-container, .register-container, .recovery-container, .reset-container, .pending-card, .success-card) {
+    background: var(--auth-surface);
+    border: 1px solid var(--brand-panel-border);
+    border-radius: var(--auth-radius);
+    box-shadow: var(--auth-shadow);
+}
+
+.success-container {
+    min-height: 100svh;
+}
+
+:is(.login-content h2, .register-content h1, .recovery-content h2, .reset-content h2, .pending-card h1, .success-card h1) {
+    color: var(--auth-ink);
+    font-size: clamp(1.65rem, 1.35rem + 1vw, 2.125rem);
+    line-height: 1.16;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+:is(.login-content > p, .description, .success-card .success-message) {
+    color: var(--auth-copy);
+    line-height: 1.65;
+}
+
+:is(.brand, .brand h1) {
+    color: var(--auth-ink);
+    letter-spacing: -0.045em;
+}
+
+.brand span {
+    color: var(--auth-teal);
+}
+
+:is(.login-footer, .register-footer, .recovery-footer, .reset-footer, .pending-footer) {
+    color: var(--auth-copy);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.input-group label {
+    color: var(--auth-ink);
+}
+
+:is(.input-group input, .input-group select, .password-wrapper input):where(:not([type="file"], [type="checkbox"], [type="radio"], [type="hidden"])) {
+    min-height: 48px;
+    border: 1px solid var(--auth-border);
+    border-radius: var(--auth-control-radius);
+    color: var(--auth-ink);
+    background: #fbfdff;
+    font: inherit;
+    font-size: 0.9375rem;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+:is(.input-group input, .input-group select, .password-wrapper input):where(:not([type="file"], [type="checkbox"], [type="radio"], [type="hidden"])):focus {
+    border-color: var(--auth-teal);
+    background: var(--auth-surface);
+    box-shadow: 0 0 0 3px rgb(var(--brand-primary-rgb) / 15%);
+}
+
+:is(.input-group input, .password-wrapper input)::placeholder {
+    color: #62748a;
+}
+
+:is(.form-options a, .register-link a, .login-link a, .back-login, .password-wrapper button, .admin-btn) {
+    color: var(--auth-teal);
+}
+
+:is(.login-btn, .register-btn, .recovery-btn, .reset-btn, .pending-card .login-btn) {
+    min-height: 49px;
+    border: 1px solid transparent;
+    border-radius: var(--auth-control-radius);
+    background: linear-gradient(135deg, var(--auth-blue), var(--brand-dark));
+    color: #fff;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    font-weight: 650;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgb(36 83 113 / 18%);
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+:is(.login-btn, .register-btn, .recovery-btn, .reset-btn, .pending-card .login-btn):hover {
+    background: var(--auth-blue-hover);
+    color: #fff;
+    transform: none;
+    box-shadow: 0 6px 16px rgb(36 83 113 / 25%);
+}
+
+:where(a, button, input, select):focus-visible {
+    outline: 2px solid var(--auth-teal);
+    outline-offset: 3px;
+}
+
+.upload-box:focus-within .upload-label {
+    outline: 2px solid var(--auth-teal);
+    outline-offset: 3px;
+}
+
+:is(.icon-wrapper, .success-card .success-icon) {
+    background: var(--auth-teal-soft);
+    color: var(--auth-teal);
+}
+
+:is(.admin-option, .password-note, .upload-label, .checking-box) {
+    border-radius: var(--auth-control-radius);
+}
+
+:is(.login-right, .register-right, .recovery-right, .reset-right) {
+    background:
+        linear-gradient(155deg, rgb(20 43 69 / 51%), rgb(12 36 58 / 94%)),
+        #163955 url("https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=1200") center / cover no-repeat;
+    padding: clamp(2.25rem, 4vw, 4rem);
+}
+
+.overlay-content h2 {
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+
+.welcome-tag {
+    color: var(--brand-accent);
+}
+
+:is(.login-error, .alert-error, .error-message),
+:is(.login-content > p[role="status"], .alert-success, .recovery-content .success-message, .reset-content .success-message) {
+    margin: 0 0 1rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid;
+    border-inline-start-width: 4px;
+    border-radius: var(--auth-control-radius);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+:is(.login-error, .alert-error, .error-message) {
+    border-color: #f0b6b6;
+    border-inline-start-color: #b91c1c;
+    background: #fff2f2;
+    color: #991b1b;
+}
+
+:is(.login-content > p[role="status"], .alert-success, .recovery-content .success-message, .reset-content .success-message) {
+    border-color: #a5d9cb;
+    border-inline-start-color: var(--auth-teal);
+    background: var(--auth-teal-soft);
+    color: var(--brand-navy);
+}
+
+@media (max-width: 520px) {
+    :is(.login-container, .register-container, .recovery-container, .reset-container, .pending-card, .success-card) {
+        border-radius: 18px;
+    }
+
+    :is(.input-group input, .input-group select, .password-wrapper input):where(:not([type="file"], [type="checkbox"], [type="radio"], [type="hidden"])) {
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.pending-card, .register-alert, .status-dot, .loading-spinner) {
+        animation: none;
+    }
+
+    :is(input, select, button, a) {
+        transition: none;
+    }
+}

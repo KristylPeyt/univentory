@@ -1,0 +1,399 @@
+/* ==========================================
+   UNIVENTORY - PENDING VERIFICATION PAGE
+   ========================================== */
+
+:root {
+    --navy: var(--brand-ink);
+    --teal: var(--brand-primary);
+    --teal-dark: var(--brand-dark);
+    --background: #F1F5F9;
+    --white: #FFFFFF;
+    --text: #334155;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --warning: #D97706;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgb(var(--brand-primary-rgb) / 0.08),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(20, 43, 69, 0.08),
+            transparent 35%
+        ),
+        var(--background);
+
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    color: var(--text);
+}
+
+/* MAIN CONTAINER */
+
+.pending-container {
+    width: 100%;
+    max-width: 560px;
+}
+
+.pending-card {
+    background: var(--white);
+    padding: 42px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.09);
+    animation: fadeIn 0.5s ease;
+}
+
+/* BRAND */
+
+.brand-section {
+    margin-bottom: 30px;
+}
+
+.brand {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    color: var(--navy);
+    text-decoration: none;
+}
+
+.brand span {
+    color: var(--teal);
+}
+
+.brand-tagline {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+/* PENDING ICON */
+
+.pending-icon {
+    width: 88px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    color: var(--warning);
+}
+
+.pending-icon svg {
+    width: 44px;
+    height: 44px;
+}
+
+/* HEADING */
+
+.pending-card h1 {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* STATUS BADGE */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 17px;
+    background: #FEF3C7;
+    color: #92400E;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #D97706;
+    animation: pulse 1.8s infinite;
+}
+
+/* VERIFICATION PROGRESS */
+
+.verification-progress {
+    text-align: left;
+    padding: 26px 0;
+    margin: 28px 0 22px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.progress-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    position: relative;
+}
+
+.progress-step:not(:last-child) {
+    padding-bottom: 27px;
+}
+
+.progress-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: calc(100% - 36px);
+    background: var(--border);
+    left: 17px;
+    top: 36px;
+}
+
+.step-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.completed .step-icon {
+    background: var(--brand-border);
+    color: var(--teal-dark);
+}
+
+.current .step-icon {
+    background: #FEF3C7;
+    color: var(--warning);
+}
+
+.waiting .step-icon {
+    background: #F1F5F9;
+    color: #94A3B8;
+}
+
+.step-content h3 {
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.step-content p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+/* AUTOMATIC CHECKING */
+
+.checking-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-border);
+    border-radius: 12px;
+    padding: 16px;
+    color: var(--teal-dark);
+}
+
+.checking-box p {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.loading-spinner {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border: 2px solid var(--brand-accent);
+    border-top-color: var(--teal);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.redirect-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 16px 0 24px;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn {
+    display: block;
+    width: 100%;
+    padding: 13px 20px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    color: var(--navy);
+    background: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.login-btn:hover {
+    color: var(--white);
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+.login-btn:focus-visible {
+    outline: 3px solid var(--brand-accent);
+    outline-offset: 3px;
+}
+
+/* APPROVED STATUS */
+
+.status-badge.approved {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.status-badge.approved .status-dot {
+    background: #16A34A;
+    animation: none;
+}
+
+/* REJECTED STATUS */
+
+.status-badge.rejected {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.status-badge.rejected .status-dot {
+    background: #DC2626;
+    animation: none;
+}
+
+.checking-box.rejected {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: #991B1B;
+}
+
+/* FOOTER */
+
+.pending-footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 24px;
+}
+
+/* ANIMATIONS */
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba(217, 119, 6, 0.08);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 576px) {
+
+    body {
+        padding: 20px 15px;
+    }
+
+    .pending-card {
+        padding: 30px 23px;
+        border-radius: 18px;
+    }
+
+    .brand {
+        font-size: 32px;
+    }
+
+    .pending-card h1 {
+        font-size: 23px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .pending-icon {
+        width: 75px;
+        height: 75px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

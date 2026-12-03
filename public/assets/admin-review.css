@@ -1,0 +1,70 @@
+/* UniVentory — Admin venue review */
+dialog.venue-review-dialog{--vr-primary:#4A7796;--vr-dark:#34566F;--vr-navy:#263D50;--vr-muted:#64748B;--vr-border:#DCE5EC;--vr-soft:#E8F0F5;position:fixed;inset:0;width:min(800px,calc(100% - 32px));max-width:800px;max-height:90dvh;margin:auto;padding:0;background:#fff;border:1px solid var(--vr-border);border-radius:22px;overflow:auto;box-shadow:0 24px 80px #142b4540;scrollbar-width:thin;scrollbar-color:#A9C0D1 transparent;color:#111111}
+.venue-review-dialog,.venue-review-dialog *{box-sizing:border-box}
+dialog.venue-review-dialog:not([open]){display:none}
+dialog.venue-review-dialog[open]{display:block;animation:vr-enter .25s ease-out}
+.venue-review-dialog::backdrop{background:#0f172a88;backdrop-filter:blur(4px)}
+.venue-review-dialog .vr-header{position:sticky;top:0;z-index:5;isolation:isolate;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:28px 32px;margin:0;background:linear-gradient(115deg,#263D50,#34566F 55%,#4A7796);border:0;overflow:hidden;color:white}
+.vr-header::after{content:"";position:absolute;z-index:-1;width:260px;height:260px;border:1px solid #ffffff26;border-radius:50%;right:-50px;top:-145px;pointer-events:none}
+.venue-review-dialog .vr-eyebrow{display:block;font-size:10px;font-weight:750;letter-spacing:1.5px;color:var(--vr-primary);margin-bottom:8px}
+.venue-review-dialog .vr-header .vr-eyebrow{color:#BCD3E3}
+.venue-review-dialog .vr-header h2{font-size:clamp(23px,4vw,30px);line-height:1.2;margin:0;color:white;letter-spacing:-.5px}
+.venue-review-dialog .vr-header p{font-size:13px;color:#DCE5EC;margin:8px 0 0;line-height:1.6}
+.venue-review-dialog .vr-body{display:grid;gap:22px;padding:28px 32px}
+.venue-review-dialog h3{color:var(--vr-navy);font-size:18px;margin:0 0 12px;line-height:1.4}
+.venue-review-dialog .vr-overview{padding:22px;background:linear-gradient(145deg,#F9FBFC,#E8F0F5);border:1px solid var(--vr-border);border-radius:16px}
+.venue-review-dialog .vr-overview h3{font-size:24px;overflow-wrap:anywhere}
+.venue-review-dialog .vr-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.venue-review-dialog .vr-meta div{display:grid;gap:5px;min-width:0}
+.venue-review-dialog .vr-meta span,.venue-review-dialog dt{font-size:12px;color:var(--vr-muted);font-weight:500}
+.venue-review-dialog .vr-meta strong{font-size:13px;color:var(--vr-navy);overflow-wrap:anywhere}
+.venue-review-dialog .vr-description{border-top:1px solid var(--vr-border);padding-top:14px;margin:16px 0 0;line-height:1.75;font-size:14px;color:#475569;overflow-wrap:anywhere}
+.venue-review-dialog .vr-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:0;padding:0;border:0;background:none}
+.venue-review-dialog .vr-metrics>div{padding:17px;background:white;border:1px solid var(--vr-border);border-radius:14px;min-width:0}
+.venue-review-dialog .vr-metrics dd{margin:8px 0 0;color:var(--vr-navy);font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.venue-review-dialog .vr-booking-list{display:grid;gap:8px;list-style:none;margin:0 0 12px;padding:0}
+.venue-review-dialog .vr-booking-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--vr-border);border-radius:10px;background:#F9FBFC}
+.venue-review-dialog .vr-booking-list li div{display:grid;gap:5px;min-width:0;overflow-wrap:anywhere;font-size:13px}
+.venue-review-dialog .vr-booking-list li div span{color:var(--vr-muted)}
+.venue-review-dialog .vr-booking-status{flex-shrink:0;font-size:11px;font-weight:700;color:#166534;background:#DCFCE7;border-radius:30px;padding:5px 10px}
+.venue-review-dialog .vr-booking-status.vr-overlap{color:#991B1B;background:#FEE2E2}
+.venue-review-dialog .vr-notice{margin:0;padding:14px 16px;border:1px solid;border-radius:12px;font-size:13px;line-height:1.6}
+.venue-review-dialog .vr-clear{color:#166534;background:#F0FDF4;border-color:#BBF7D0}
+.venue-review-dialog .vr-warning{color:#92400E;background:#FFFBEB;border-color:#FDE68A}
+.venue-review-dialog .venue-decisions{display:grid;gap:12px;border-top:1px solid var(--vr-border);padding-top:20px;margin:0}
+.venue-review-dialog .venue-decisions h3{margin:0}
+.venue-review-dialog .venue-decision{border:1px solid #BBF7D0;border-radius:14px;overflow:hidden;background:white;margin:0;padding:0}
+.venue-review-dialog .venue-decision-decline{border-color:#FECACA}
+.venue-review-dialog .venue-decision summary{position:relative;display:grid;gap:5px;list-style:none;cursor:pointer;padding:18px 44px 18px 18px;background:#F0FDF4;color:#166534}
+.venue-review-dialog .venue-decision-decline summary{background:#FFF7F7;color:#991B1B}
+.venue-review-dialog .venue-decision summary::-webkit-details-marker{display:none}
+.venue-review-dialog .venue-decision summary::after{content:"";position:absolute;right:20px;top:24px;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.venue-review-dialog .venue-decision[open] summary::after{transform:rotate(225deg)}
+.venue-review-dialog .venue-decision summary strong{font-size:15px}
+.venue-review-dialog .venue-decision summary span{font-size:12px;color:var(--vr-muted);line-height:1.5}
+.venue-review-dialog .faculty-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:20px;margin:0;width:100%;background:white}
+.venue-review-dialog .faculty-fields fieldset{display:grid;gap:10px;min-width:0;border:1px solid var(--vr-border);border-radius:12px;padding:14px;margin:0}
+.venue-review-dialog .faculty-fields legend{padding:0 7px;color:var(--vr-navy);font-size:13px;font-weight:700}
+.venue-review-dialog .faculty-fields fieldset p{margin:0}
+.venue-review-dialog .faculty-fields fieldset label{display:flex;align-items:flex-start;gap:10px;padding:11px;background:#F9FBFC;border:1px solid var(--vr-border);border-radius:9px;color:var(--vr-navy);font-size:13px;line-height:1.6;cursor:pointer}
+.venue-review-dialog .faculty-fields fieldset label:has(input:checked){background:var(--vr-soft);border-color:var(--vr-primary)}
+.venue-review-dialog input[type=checkbox]{width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;accent-color:var(--vr-primary)}
+.venue-review-dialog .faculty-fields>label{display:grid;gap:8px;color:var(--vr-navy);font-size:13px;font-weight:650}
+.venue-review-dialog textarea{width:100%;min-height:110px;resize:vertical;padding:12px;border:1px solid var(--vr-border);border-radius:10px;background:#F9FBFC;color:#111111;font:inherit;font-weight:400}
+.venue-review-dialog textarea:focus{outline:2px solid var(--vr-primary);outline-offset:1px;background:white}
+.venue-review-dialog .muted{font-size:12px;color:var(--vr-muted);line-height:1.6;margin:0}
+.venue-review-dialog .venue-decline-error{padding:12px;border-radius:9px;background:#FEE2E2;color:#991B1B;font-size:13px;margin:0}
+.venue-review-dialog .faculty-fields .button,.venue-review-dialog .vr-footer .button{min-height:44px;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:650;cursor:pointer;transition:background .2s,box-shadow .2s}
+.venue-review-dialog .faculty-fields .vr-approve{background:#166534;border:1px solid #166534;color:white;box-shadow:none}
+.venue-review-dialog .faculty-fields .vr-approve:not(:disabled):hover{background:#14532D}
+.venue-review-dialog .faculty-fields .venue-decline-submit{background:#B91C1C;border:1px solid #B91C1C;color:white;box-shadow:none}
+.venue-review-dialog .faculty-fields .venue-decline-submit:hover{background:#991B1B}
+.venue-review-dialog button:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.venue-review-dialog .vr-footer{display:flex;justify-content:flex-end;border-top:1px solid var(--vr-border);padding-top:18px}
+.venue-review-dialog .vr-footer .button{background:white;color:var(--vr-dark);border:1px solid var(--vr-border);box-shadow:none}
+.venue-review-dialog .vr-footer .button:hover{background:var(--vr-soft)}
+.venue-review-dialog :focus-visible{outline:2px solid var(--vr-primary);outline-offset:3px}
+.venue-review-dialog [hidden]{display:none!important}
+@keyframes vr-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){dialog.venue-review-dialog{width:calc(100% - 20px);max-height:92dvh;border-radius:16px}.venue-review-dialog .vr-header,.venue-review-dialog .vr-body{padding:20px}.venue-review-dialog .vr-meta{grid-template-columns:1fr}.venue-review-dialog .vr-overview,.venue-review-dialog .faculty-fields{padding:15px}.venue-review-dialog .vr-footer .button{width:100%}.venue-review-dialog textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){dialog.venue-review-dialog[open],.venue-review-dialog *{animation:none!important;transition:none!important}}

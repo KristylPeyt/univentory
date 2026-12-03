@@ -1,0 +1,919 @@
+/* ==================================================
+   UNIVENTORY
+   FACULTY & ADMIN WORKFLOW DIALOG
+   ================================================== */
+
+.workflow-dialog {
+    --wd-primary: #4A7796;
+    --wd-dark: #34566F;
+    --wd-navy: #263D50;
+    --wd-ink: #111111;
+    --wd-muted: #64748B;
+    --wd-accent: #A9C0D1;
+    --wd-soft: #E8F0F5;
+    --wd-border: #DCE5EC;
+    --wd-background: #F4F7FA;
+    --wd-surface: #F9FBFC;
+    --wd-white: #FFFFFF;
+
+    font-family: inherit;
+}
+
+.workflow-dialog,
+.workflow-dialog * {
+    box-sizing: border-box;
+}
+
+/* ==================================================
+   DIALOG CONTAINER
+   ================================================== */
+
+dialog.workflow-dialog {
+    position: fixed;
+    inset: 0;
+
+    width: min(760px, calc(100% - 32px));
+    max-width: 760px;
+    max-height: 90dvh;
+
+    margin: auto;
+    padding: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: var(--wd-white);
+    border: 1px solid var(--wd-border);
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 50px rgba(38, 61, 80, .18),
+        0 35px 90px rgba(15, 23, 42, .18);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--wd-accent) transparent;
+}
+
+dialog.workflow-dialog:not([open]) {
+    display: none;
+}
+
+dialog.workflow-dialog[open] {
+    display: block;
+    animation: workflowAppear .3s ease-out;
+}
+
+.workflow-dialog::backdrop {
+    background: rgba(15, 23, 42, .55);
+    backdrop-filter: blur(5px);
+}
+
+/* ==================================================
+   CUSTOM SCROLLBAR
+   ================================================== */
+
+.workflow-dialog::-webkit-scrollbar {
+    width: 7px;
+}
+
+.workflow-dialog::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.workflow-dialog::-webkit-scrollbar-thumb {
+    background: var(--wd-accent);
+    border-radius: 20px;
+}
+
+.workflow-dialog::-webkit-scrollbar-thumb:hover {
+    background: var(--wd-primary);
+}
+
+/* ==================================================
+   GRADIENT HEADER
+   ================================================== */
+
+.workflow-dialog .workflow-dialog-heading {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    isolation: isolate;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+
+    width: 100%;
+    margin: 0;
+    padding: 30px 32px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        115deg,
+        #263D50 0%,
+        #34566F 55%,
+        #4A7796 100%
+    );
+
+    border: none;
+    border-radius: 23px 23px 0 0;
+}
+
+.workflow-dialog-heading::before,
+.workflow-dialog-heading::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.workflow-dialog-heading::before {
+    width: 280px;
+    height: 280px;
+
+    top: -155px;
+    right: -45px;
+}
+
+.workflow-dialog-heading::after {
+    width: 210px;
+    height: 210px;
+
+    right: 75px;
+    bottom: -150px;
+}
+
+.workflow-heading-content {
+    min-width: 0;
+}
+
+.workflow-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+
+    color: #BCD3E3;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    line-height: 1.5;
+}
+
+.workflow-dialog .workflow-dialog-heading h2 {
+    margin: 0;
+
+    color: #FFFFFF;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 750;
+    letter-spacing: -.8px;
+    line-height: 1.25;
+
+    overflow-wrap: anywhere;
+}
+
+.workflow-dialog-heading p {
+    margin: 8px 0 0;
+
+    color: #DCE5EC;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==================================================
+   CLOSE BUTTON
+   ================================================== */
+
+
+
+
+/* ==================================================
+   FORM CONTAINER
+   ================================================== */
+
+.workflow-dialog .faculty-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 30px 32px;
+
+    background: var(--wd-white);
+}
+
+/* ==================================================
+   FORM LABELS
+   ================================================== */
+
+.workflow-dialog .faculty-fields label {
+    display: grid;
+    gap: 8px;
+
+    min-width: 0;
+    margin: 0;
+
+    color: var(--wd-navy);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.workflow-dialog .faculty-fields label > span {
+    color: var(--wd-navy);
+    font-weight: 650;
+}
+
+/* ==================================================
+   INPUTS, SELECTS & TEXTAREAS
+   ================================================== */
+
+.workflow-dialog .faculty-fields input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.workflow-dialog .faculty-fields select,
+.workflow-dialog .faculty-fields textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    margin: 0;
+    padding: 12px 14px;
+
+    background: var(--wd-surface);
+    border: 1px solid var(--wd-border);
+    border-radius: 11px;
+
+    color: var(--wd-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+
+    outline: none;
+
+    transition:
+        border-color .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+.workflow-dialog .faculty-fields textarea {
+    min-height: 120px;
+
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.workflow-dialog .faculty-fields input::placeholder,
+.workflow-dialog .faculty-fields textarea::placeholder {
+    color: #94A3B8;
+}
+
+.workflow-dialog .faculty-fields input:focus,
+.workflow-dialog .faculty-fields select:focus,
+.workflow-dialog .faculty-fields textarea:focus {
+    background: var(--wd-white);
+    border-color: var(--wd-primary);
+
+    box-shadow: 0 0 0 4px rgba(74, 119, 150, .12);
+}
+
+.workflow-dialog .faculty-fields select {
+    cursor: pointer;
+}
+
+.workflow-dialog input[type="date"],
+.workflow-dialog input[type="time"],
+.workflow-dialog input[type="datetime-local"] {
+    color-scheme: light;
+}
+
+.workflow-dialog input:disabled,
+.workflow-dialog select:disabled,
+.workflow-dialog textarea:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* ==================================================
+   FORM SECTIONS
+   ================================================== */
+
+.workflow-dialog .faculty-fields fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 22px;
+
+    background: var(--wd-white);
+    border: 1px solid var(--wd-border);
+    border-radius: 16px;
+}
+
+.workflow-dialog .faculty-fields legend {
+    max-width: 100%;
+
+    padding: 0 10px;
+
+    color: var(--wd-navy);
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: -.2px;
+}
+
+.workflow-dialog .faculty-request-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+/* ==================================================
+   EVENT TYPE & PAYMENT OPTIONS
+   ================================================== */
+
+.workflow-dialog .faculty-fields .faculty-type-choice,
+.workflow-dialog .faculty-fields .faculty-payment-choice {
+    background: var(--wd-surface);
+}
+
+.workflow-dialog .faculty-type-choice .actions,
+.workflow-dialog .faculty-payment-choice .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+}
+
+.workflow-dialog .faculty-type-choice .actions label,
+.workflow-dialog .faculty-payment-choice .actions label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-height: 56px;
+
+    padding: 13px 15px;
+
+    background: var(--wd-white);
+    border: 1px solid var(--wd-border);
+    border-radius: 12px;
+
+    color: var(--wd-navy);
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.workflow-dialog .faculty-type-choice .actions label:hover,
+.workflow-dialog .faculty-payment-choice .actions label:hover {
+    background: var(--wd-soft);
+    border-color: var(--wd-accent);
+}
+
+.workflow-dialog .faculty-type-choice label:has(input:checked),
+.workflow-dialog .faculty-payment-choice label:has(input:checked) {
+    background: var(--wd-soft);
+    border-color: var(--wd-primary);
+
+    box-shadow: 0 0 0 1px var(--wd-primary);
+}
+
+.workflow-dialog input[type="checkbox"],
+.workflow-dialog input[type="radio"] {
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+
+    accent-color: var(--wd-primary);
+    cursor: pointer;
+}
+
+/* ==================================================
+   FILE UPLOAD SECTION
+   ================================================== */
+
+.workflow-upload-section {
+    display: grid;
+    gap: 12px;
+
+    padding: 20px;
+
+    background: var(--wd-surface);
+    border: 1px solid var(--wd-border);
+    border-radius: 16px;
+}
+
+.workflow-dialog .faculty-fields input[type="file"] {
+    width: 100%;
+    min-height: 65px;
+
+    padding: 12px;
+
+    background: var(--wd-background);
+    border: 1px dashed var(--wd-accent);
+    border-radius: 13px;
+
+    color: var(--wd-muted);
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.workflow-dialog input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 11px 15px;
+
+    background: var(--wd-soft);
+    border: 1px solid var(--wd-border);
+    border-radius: 9px;
+
+    color: var(--wd-dark);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition: background .2s ease;
+}
+
+.workflow-dialog input[type="file"]::file-selector-button:hover {
+    background: #DCE8F0;
+}
+
+/* ==================================================
+   PAYMENT DETAILS
+   ================================================== */
+
+.workflow-dialog .faculty-fields .faculty-payment-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+
+    padding: 22px;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #F4F7FA
+    );
+
+    border: 1px solid var(--wd-accent);
+    border-radius: 16px;
+}
+
+/* ==================================================
+   PAYMENT QR PREVIEW
+   ================================================== */
+
+.workflow-qr-preview {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+
+    padding: 20px;
+
+    background: var(--wd-white);
+    border: 1px solid var(--wd-border);
+    border-radius: 15px;
+
+    text-align: center;
+}
+
+.workflow-qr-preview > span {
+    color: var(--wd-navy);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.workflow-dialog .payment-qr-image {
+    display: block;
+
+    width: 100%;
+    max-width: 220px;
+    max-height: 260px;
+
+    margin: 0;
+    padding: 12px;
+
+    object-fit: contain;
+
+    background: #FFFFFF;
+    border: 1px solid var(--wd-border);
+    border-radius: 12px;
+}
+
+.workflow-dialog .faculty-fields .workflow-remove-qr {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px;
+
+    background: #FFF7F7;
+    border: 1px solid #FECACA;
+    border-radius: 11px;
+
+    color: #991B1B;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.workflow-dialog .workflow-remove-qr input {
+    accent-color: #B91C1C;
+}
+
+/* ==================================================
+   HELPER TEXT
+   ================================================== */
+
+.workflow-dialog .muted,
+.workflow-dialog small {
+    display: block;
+
+    margin: 0;
+
+    color: var(--wd-muted);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.workflow-dialog .faculty-fields > p.muted {
+    margin-top: -10px;
+}
+
+/* ==================================================
+   POSTER & IMAGE PREVIEWS
+   ================================================== */
+
+.workflow-dialog .faculty-fields img {
+    max-width: 100%;
+    height: auto;
+
+    border-radius: 12px;
+}
+
+.workflow-dialog .poster-preview {
+    padding: 14px;
+
+    background: var(--wd-background);
+    border: 1px solid var(--wd-border);
+    border-radius: 15px;
+}
+
+.workflow-dialog .poster-preview img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 350px;
+
+    margin-inline: auto;
+
+    object-fit: contain;
+}
+
+/* ==================================================
+   FORM ACTION FOOTER
+   ================================================== */
+
+.workflow-dialog .workflow-dialog-actions,
+.workflow-dialog .faculty-profile-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 24px 0 0;
+
+    border-top: 1px solid var(--wd-border);
+}
+
+/* ==================================================
+   ACTION BUTTONS
+   ================================================== */
+
+.workflow-dialog .faculty-fields .button,
+.workflow-dialog .workflow-message .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 48px;
+
+    padding: 12px 24px;
+
+    border-radius: 11px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease;
+}
+
+/* PRIMARY BUTTON */
+
+.workflow-dialog .faculty-fields .button.primary,
+.workflow-dialog .workflow-message .button.primary {
+    background: linear-gradient(
+        135deg,
+        #4A7796,
+        #34566F
+    );
+
+    border: 1px solid transparent;
+
+    color: #FFFFFF;
+
+    box-shadow: 0 5px 14px rgba(74, 119, 150, .2);
+}
+
+.workflow-dialog .faculty-fields .button.primary:hover,
+.workflow-dialog .workflow-message .button.primary:hover {
+    background: #34566F;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 8px 20px rgba(74, 119, 150, .25);
+}
+
+/* SUBMIT BUTTON */
+
+.workflow-dialog .workflow-submit {
+    min-width: 165px;
+}
+
+.workflow-dialog .workflow-submit svg {
+    flex-shrink: 0;
+
+    transition: transform .2s ease;
+}
+
+.workflow-dialog .workflow-submit:hover svg {
+    transform: translateX(3px);
+}
+
+/* CANCEL BUTTON */
+
+.workflow-dialog .faculty-fields .workflow-cancel {
+    min-width: 110px;
+
+    background: #FFFFFF;
+    border: 1px solid var(--wd-border);
+
+    color: var(--wd-dark);
+
+    box-shadow: none;
+}
+
+.workflow-dialog .faculty-fields .workflow-cancel:hover {
+    background: var(--wd-soft);
+    border-color: var(--wd-accent);
+}
+
+/* SECONDARY BUTTONS */
+
+.workflow-dialog .faculty-fields .button:not(.primary):not(.danger) {
+    background: #FFFFFF;
+    border: 1px solid var(--wd-border);
+
+    color: var(--wd-dark);
+
+    box-shadow: none;
+}
+
+.workflow-dialog .faculty-fields .button:not(.primary):not(.danger):hover {
+    background: var(--wd-soft);
+    border-color: var(--wd-accent);
+}
+
+/* ==================================================
+   INFORMATION & GUIDE DIALOGS
+   ================================================== */
+
+.workflow-message {
+    display: grid;
+    gap: 24px;
+
+    padding: 30px 32px;
+}
+
+.workflow-message p {
+    margin: 0;
+
+    color: var(--wd-muted);
+    font-size: 14px;
+    line-height: 1.9;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.workflow-message .button {
+    justify-self: end;
+    min-width: 110px;
+}
+
+/* ==================================================
+   ACCESSIBILITY
+   ================================================== */
+
+.workflow-dialog :focus-visible {
+    outline: 2px solid var(--wd-primary);
+    outline-offset: 3px;
+}
+
+.workflow-dialog [hidden] {
+    display: none !important;
+}
+
+.workflow-dialog button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+/* ==================================================
+   ANIMATION
+   ================================================== */
+
+@keyframes workflowAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==================================================
+   TABLET RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 650px) {
+
+    dialog.workflow-dialog {
+        width: calc(100% - 24px);
+        max-height: 92dvh;
+
+        border-radius: 18px;
+    }
+
+    .workflow-dialog .workflow-dialog-heading {
+        padding: 24px;
+
+        border-radius: 17px 17px 0 0;
+    }
+
+    .workflow-dialog .faculty-fields {
+        gap: 20px;
+
+        padding: 24px;
+    }
+
+    .workflow-dialog .faculty-fields fieldset {
+        padding: 17px;
+    }
+
+    .workflow-dialog .faculty-fields input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .workflow-dialog .faculty-fields select,
+    .workflow-dialog .faculty-fields textarea {
+        font-size: 16px;
+    }
+
+    .workflow-message {
+        padding: 24px;
+    }
+}
+
+/* ==================================================
+   MOBILE RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 480px) {
+
+    dialog.workflow-dialog {
+        width: calc(100% - 18px);
+    }
+
+    .workflow-dialog .workflow-dialog-heading {
+        gap: 12px;
+
+        padding: 20px;
+    }
+
+    .workflow-dialog .workflow-dialog-heading h2 {
+        font-size: 24px;
+    }
+
+    .workflow-dialog-heading p {
+        font-size: 12px;
+    }
+
+    .workflow-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+
+    .workflow-dialog .faculty-fields {
+        gap: 18px;
+
+        padding: 18px;
+    }
+
+    .workflow-dialog .faculty-fields fieldset {
+        padding: 15px;
+    }
+
+    .workflow-dialog .faculty-type-choice .actions,
+    .workflow-dialog .faculty-payment-choice .actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .workflow-dialog .workflow-dialog-actions,
+    .workflow-dialog .faculty-profile-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .workflow-dialog .workflow-dialog-actions .button,
+    .workflow-dialog .faculty-profile-actions .button {
+        width: 100%;
+    }
+
+    .workflow-upload-section {
+        padding: 15px;
+    }
+
+    .workflow-dialog .faculty-fields input[type="file"] {
+        font-size: 11px;
+    }
+
+    .workflow-dialog input[type="file"]::file-selector-button {
+        margin-right: 8px;
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .workflow-message {
+        padding: 20px;
+    }
+
+    .workflow-message .button {
+        width: 100%;
+    }
+}
+
+/* ==================================================
+   REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .workflow-dialog,
+    .workflow-dialog *,
+    .workflow-dialog *::before,
+    .workflow-dialog *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
